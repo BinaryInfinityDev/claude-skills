@@ -16,7 +16,7 @@ instead of copy-and-forget.
 | `model-tier-policy`  | [1.9.2](plugins/model-tier-policy/CHANGELOG.md)  | The tier-policy skill, eleven pinned-model agents, and the three hooks with their reminder text |
 | `git-workflow`       | [1.0.2](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`                                                                  |
 | `project-management` | [1.0.2](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`                                                            |
-| `time-tracking`      | [1.0.2](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                |
+| `time-tracking`      | [1.0.3](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                |
 | `technical-writing`  | [1.0.2](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`                                                         |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed

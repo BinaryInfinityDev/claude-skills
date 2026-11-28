@@ -29,7 +29,12 @@ def parse_ts(ts):
     ts = ts.strip()
     if ts.endswith("Z"):
         ts = ts[:-1] + "+00:00"
-    return datetime.fromisoformat(ts).astimezone(timezone.utc)
+    dt = datetime.fromisoformat(ts)
+    if dt.tzinfo is None:
+        # An offset-less timestamp is treated as UTC. (astimezone on a naive datetime would
+        # silently assume the machine's local zone — host-dependent, worse than an error.)
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
 
 
 def load_events(args):
@@ -37,7 +42,7 @@ def load_events(args):
     tdir = Path(args.timelines) if args.timelines else None
     if tdir and tdir.exists():
         for p in tdir.rglob("*.timeline.jsonl"):
-            for line in p.open(errors="replace"):
+            for line in p.open(encoding="utf-8", errors="replace"):
                 line = line.strip()
                 if not line:
                     continue
@@ -46,12 +51,18 @@ def load_events(args):
                 except json.JSONDecodeError:
                     continue
                 if isinstance(o, dict) and o.get("timestamp"):
-                    tx.append(parse_ts(o["timestamp"]))
+                    try:
+                        tx.append(parse_ts(o["timestamp"]))
+                    except ValueError:
+                        continue
         for p in list(tdir.rglob("session-timeline.csv")) + list(tdir.rglob("session-timeline.csv.gz")):
             opener = gzip.open if p.suffix == ".gz" else open
-            with opener(p, "rt") as f:
+            with opener(p, "rt", encoding="utf-8", errors="replace") as f:
                 for r in csv.DictReader(f):
-                    tx.append(parse_ts(r["timestamp"]))
+                    try:
+                        tx.append(parse_ts(r["timestamp"]))
+                    except (ValueError, KeyError, TypeError):
+                        continue
     if args.commits:
         for line in open(args.commits, encoding="utf-8", errors="replace"):
             parts = line.rstrip("\n").split("|")
@@ -106,7 +117,8 @@ def split_by_day(bs, tz):
             nxt = datetime.combine(s.date() + timedelta(days=1), time(0), tzinfo=tz)
             db[s.date()].append((s, nxt))
             s = nxt
-        db[s.date()].append((s, e))
+        if s < e:  # an end of exactly midnight belongs wholly to the prior day: no zero-length tail
+            db[s.date()].append((s, e))
     return db
 
 
@@ -161,11 +173,25 @@ def main():
     uncov = sorted(d.isoformat() for d in set(d_win) - tdays)
     wa, ww = weekly(d_act), weekly(d_win)
 
+    # The provenance line must name the sources this run actually had, not the ones it could
+    # accept: --prs/--issues are optional, and a build without them was previously described as
+    # having used the GitHub history it never read.
+    sources = ["session timelines", "git commits (all branches)"]
+    if getattr(args, "prs", None):
+        sources.append("the GitHub PR history")
+    if getattr(args, "issues", None):
+        sources.append("the GitHub issue history")
+    sources_line = (
+        sources[0] if len(sources) == 1
+        else " and ".join(sources) if len(sources) == 2
+        else ", ".join(sources[:-1]) + ", and " + sources[-1]
+    )
+
     L = [
         "# Time-on-project metrics",
         "",
-        f"Generated {gen} from session timelines, git commits (all branches), and the",
-        "GitHub PR/issue history, pooled and clustered into activity bursts.",
+        f"Generated {gen} from {sources_line}, pooled and clustered into",
+        "activity bursts.",
         "",
         "## Method",
         "All timestamped events are pooled; consecutive events closer than a gap threshold",
@@ -205,6 +231,19 @@ def main():
           "  concurrent agents don't double-count. Never sum per-file hours.",
           "- Week totals are computed from unrounded durations; rounded day figures may not",
           "  sum to them exactly."]
+    # --prs and --issues load independently, so name only the source actually missing: a
+    # PRs-only build really does carry PR open/merge/close moments.
+    missing = []
+    if not getattr(args, "prs", None):
+        missing.append("PR")
+    if not getattr(args, "issues", None):
+        missing.append("issue")
+    if missing:
+        what = " and ".join(missing)
+        L += [f"- {what} open/close events are not in this build."]
+        if "PR" in missing:
+            L += ["  PR merge moments still arrive via their merge/squash commits, so merges are",
+                  "  represented; review latency between opening and merging is not."]
     (out / "time-report.md").write_text("\n".join(L) + "\n")
 
     # ---------------- timesheet (local tz) ----------------
@@ -218,8 +257,9 @@ def main():
         f"All times **{args.tz}**. One row per work block: a stretch of activity with no",
         f"silence longer than {args.gap_window:g} minutes between events. Displayed block starts include",
         f"a {args.lead_window:g}-minute lead-in, so visible gaps read {args.lead_window:g} minutes shorter than the",
-        "underlying silence. Blocks crossing local midnight split at the boundary — an end",
-        "of exactly `00:00` continues on the next row. **Active** excludes gaps over",
+        "underlying silence. Blocks crossing local midnight split at the boundary — the prior",
+        "row ends `00:00` and the block continues on the next row; a block that *ends* exactly",
+        "at midnight is credited wholly to the prior day. **Active** excludes gaps over",
         f"{args.gap_active:g} minutes, so it is ≤ the block-window sum. Dates with no events are omitted",
         "(zero-activity days). Week and grand totals use unrounded durations and may not",
         "equal the sum of rounded day figures.",
