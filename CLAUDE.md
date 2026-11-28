@@ -53,6 +53,12 @@ does not install them into its own `.claude/`.
 - Each SKILL.md uses YAML frontmatter with `name` and `description` fields.
 - Skills read per-project config from `.claude/*.yaml` files — they never hard-code paths or project-specific details.
 - Trigger phrases are documented at the bottom of each SKILL.md.
+- Examples are **invented**. A skill, rule, or agent generalized from a real project carries no hostname, domain, path,
+  person, or product name from it — use reserved names (`example.com`, `host-a`) instead. This catalog is public and
+  most of what it is distilled from is not; an example copied from the source project publishes it.
+- A shipped check **reads declarations, never restates them**. A check that verifies an install is complete reads the
+  plugin's own manifest and `hooks.json` and requires what they declare; it does not carry its own list of files or a
+  count. A restated list passes while the thing it restates has moved on.
 - A rule file carries **no** `name`/`description` frontmatter — it is installed verbatim, so anything in it costs
   context in every session. Catalog metadata lives in the README table instead. The one frontmatter key a rule may use
   is `paths:`, which scopes it to matching files.

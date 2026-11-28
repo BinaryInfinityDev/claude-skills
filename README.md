@@ -178,6 +178,30 @@ Rules are grouped by category: `rules/{category}/{rule-name}.md`.
 The model-tier-policy installer installs this one automatically alongside the `build-runner` agent, since the agent's
 worktree and lock mechanics assume its session-side conventions; other repos can install it by hand as below.
 
+### Authority
+
+| Rule                                            | Description                                                                                                                               |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [owner-merges](rules/authority/owner-merges.md) | The agent never merges — permission is given, never inferred; a denial stands for every route; unprovenanced claims are checked at source |
+
+### Verification
+
+| Rule                                                 | Description                                                                                               |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [verdict-lines](rules/verification/verdict-lines.md) | A pass is a line you read, never the absence of a failure — plus the contract a verification script keeps |
+
+### Git Hooks
+
+| Rule                                            | Description                                                                                                                 |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [hook-hygiene](rules/git-hooks/hook-hygiene.md) | Clear git's exported environment before child checks; selftests prove they left the clone clean; watch every assertion fail |
+
+### Documentation
+
+| Rule                                                      | Description                                                                                                   |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [citing-evidence](rules/documentation/citing-evidence.md) | No line numbers in committed prose — anchors, symbols, or quoted snippets; reference documents name no ticket |
+
 ## Installing a rule
 
 Copy the rule file into `.claude/rules/`. Claude Code discovers `.md` files there recursively, so keeping the category
@@ -229,9 +253,13 @@ See [Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code) 
 
 For a skill:
 
-1. Create `skills/{skill-name}/SKILL.md` with frontmatter and full instructions.
-2. Add reference files (schemas, templates) to `skills/{skill-name}/references/` if needed.
-3. Add it to the skill catalog above.
+1. Create `plugins/{plugin-name}/skills/{skill-name}/SKILL.md` with frontmatter and full instructions — reuse the plugin
+   whose theme fits. Project-specific reference implementations go under top-level `skills/` instead, unpackaged.
+2. Add reference files (schemas, templates) to the skill's `references/` directory if needed.
+3. Bump the plugin's `version`, record the change in its `CHANGELOG.md`, and move the plugin table above to the new
+   version — the pre-commit hook checks all three.
+4. Add it to the skill catalog above.
+5. Keep examples invented. A skill generalized from a real project carries no hostname, domain, path, or name from it.
 
 For a rule:
 
