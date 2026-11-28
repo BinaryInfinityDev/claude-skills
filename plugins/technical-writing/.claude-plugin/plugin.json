@@ -1,7 +1,7 @@
 {
   "name": "technical-writing",
-  "version": "1.0.2",
-  "description": "Writing-style skills — ASD-STE100 Simplified Technical English for responses and documentation that must not be ambiguous",
+  "version": "1.1.0",
+  "description": "Writing standards for responses and documentation: ASD-STE100 Simplified Technical English, and a technical-reference prose standard with a lossless-rewrite token check",
   "author": {
     "name": "BinaryInfinityDev"
   }
