@@ -33,6 +33,11 @@ Defaults work for any repo; override in `.claude/timelog.yaml` or via environmen
 | `branch`                     | `TIMELOG_BRANCH` | `metrics/session-timelogs` | Tracking branch the timelines land on |
 | `remote`                     | `TIMELOG_REMOTE` | `origin`                   | Remote to push the tracking branch to |
 
+**Config file headers.** A `.claude/timelog.yaml` written for an earlier, copied install may open with a comment that
+cites `~/.claude/skills/...`. With the plugin installed that path does not exist: the skill is
+`/time-tracking:session-timelog`, and its source is the `source:` URL in this file's frontmatter. Point the comment
+there when you next edit the file; the keys are unchanged.
+
 ## Steps
 
 Run the bundled script from the repository root (it is self-contained; read it before first use):
