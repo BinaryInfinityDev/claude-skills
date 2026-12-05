@@ -28,6 +28,23 @@ CTX = os.path.join(HOOKS, "model_tier_context.py")
 RECEIPT = os.path.join(HOOKS, "model_tier_receipt.py")
 INSTALL = os.path.join(PLUGIN, "skills", "model-tier-policy", "references", "install.py")
 REFS = os.path.join(PLUGIN, "skills", "model-tier-policy", "references")
+# Git exports GIT_DIR, GIT_INDEX_FILE and friends to a hook, and they outrank `cd`: a sandbox git command launched under
+# them operates on this clone. Clear them for every child, then prove at the end that the clone is untouched.
+GIT_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+           "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_PREFIX", "GIT_QUARANTINE_PATH")
+for _key in GIT_ENV:
+    os.environ.pop(_key, None)
+
+
+def clone_state():
+    """HEAD, the shared config minus branch.*, and the branch list — what a stray sandbox command could change."""
+    def git(*args):
+        return subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True, text=True).stdout
+    config = "\n".join(line for line in git("config", "--local", "--list").splitlines() if not line.startswith("branch."))
+    return git("rev-parse", "HEAD"), config, git("for-each-ref", "--format=%(refname)", "refs/heads")
+
+
+CLONE_BEFORE = clone_state()
 SCRATCH = tempfile.mkdtemp(prefix="check-hooks-")
 atexit.register(shutil.rmtree, SCRATCH, ignore_errors=True)  # on every exit path, a crash included
 HOOK_TMP = os.path.join(SCRATCH, "tmp")  # the hooks' state files land here, never in the real temp dir
@@ -656,6 +673,8 @@ for name in sorted(os.listdir(os.path.join(HOOKS, "context"))):
 plugin_events = set(json.load(open(os.path.join(HOOKS, "hooks.json")))["hooks"])
 snippet_events = set(json.load(open(os.path.join(REFS, "settings-snippet.json")))["hooks"])
 check("hooks.json and settings-snippet.json wire the same events", plugin_events, snippet_events)
+
+check("hygiene: the enclosing clone's HEAD, config, and branches are untouched", clone_state() == CLONE_BEFORE)
 
 print("check-hooks: %d cases, %d failed" % (count[0], len(failures)))
 for line in failures:

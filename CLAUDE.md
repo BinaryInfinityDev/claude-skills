@@ -88,6 +88,9 @@ does not install them into its own `.claude/`.
   `scripts/check_hooks.py`) is their committed test bed, run by the pre-commit hook: python3 only, no network, a few
   seconds. It never skips — a case that cannot run fails — because a check that reports PASS with cases omitted answers
   a different question than it appears to.
+- This repo follows its own `hook-hygiene` rule: `.husky/pre-commit` runs every check that builds a sandbox with git's
+  exported variables cleared (only `check-plugin-versions.sh`, which reads the staged index, keeps them), and
+  `check_hooks.py` clears them again and ends by asserting the clone's `HEAD`, config, and branches are untouched.
 
 ## Adding a new skill
 
