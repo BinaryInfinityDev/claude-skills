@@ -18,6 +18,7 @@ instead of copy-and-forget.
 | `project-management` | [1.1.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`                                                            |
 | `time-tracking`      | [1.0.4](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                |
 | `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                            |
+| `stacked-prs`        | [1.0.0](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`                                                                     |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not
@@ -44,6 +45,18 @@ Copying files by hand still works everywhere and is documented per section below
 | [start-session](plugins/git-workflow/skills/start-session/SKILL.md) | Start or resume a git session branch                      |
 | [end-session](plugins/git-workflow/skills/end-session/SKILL.md)     | Finalize a session branch — summary, finalize hook, merge |
 | [arda-end-session](skills/arda-end-session/SKILL.md)                | Project-specific session finalization for Arda Net        |
+
+### Stacked Pull Requests
+
+| Skill                                                          | Description                                                                       |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [stacked-prs](plugins/stacked-prs/skills/stacked-prs/SKILL.md) | Build, restack, and merge a GitHub PR stack one merge commit per PR, bottom first |
+| [stacked-ci](plugins/stacked-prs/skills/stacked-ci/SKILL.md)   | Actions CI that skips a suite when an identical tree already passed it            |
+
+The two work together: GitHub's server-side cascading rebase moves each remaining branch onto the merge commit of the PR
+below, which keeps its tree, and `stacked-ci` reuses that tree's green result instead of re-running it. Merging several
+stacked PRs at once with merge commits lands them under one merge commit, so `stacked-prs` merges the lowest unmerged PR
+alone, then the next.
 
 ### Project Management
 
