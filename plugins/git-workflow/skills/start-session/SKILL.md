@@ -27,6 +27,11 @@ Same config file as `end-session` (`.claude/session.yaml`). Relevant keys:
 | `main_branch`  | `main`                                                   | Branch to pull from and diverge from          |
 | `co_author`    | `Co-Authored-By: Claude {model} <noreply@anthropic.com>` | Noted for the session — used in commits later |
 
+**Config file headers.** A `.claude/session.yaml` written for an earlier, copied install may open with a comment that
+cites `~/.claude/skills/...`. With the plugin installed that path does not exist: the skill is
+`/git-workflow:start-session`, and its source is the `source:` URL in this file's frontmatter. Point the comment there
+when you next edit the file; the keys are unchanged.
+
 ---
 
 ## Pre-flight

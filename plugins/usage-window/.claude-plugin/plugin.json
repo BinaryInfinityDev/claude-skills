@@ -1,0 +1,8 @@
+{
+  "name": "usage-window",
+  "version": "1.0.0",
+  "description": "A rolling-window token usage estimate from local transcripts, de-duplicated and always labelled an estimate",
+  "author": {
+    "name": "BinaryInfinityDev"
+  }
+}

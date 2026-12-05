@@ -1,0 +1,90 @@
+---
+name: session-finalize
+description:
+  Project session finalization — prepend the new session to the navigation array and to the session index table.
+  Invoked by the git-workflow end-session skill before it lands the branch; run by hand to backfill a session that was
+  merged without finalization.
+model: haiku
+---
+
+<!--
+Generic finalize skill for the git-workflow plugin's end-session. Copy this file to
+.claude/skills/session-finalize/SKILL.md in your project, fill in the Configuration block, and delete this comment.
+It keeps the finalize-skill contract stated in end-session: four arguments, idempotent, working tree only, shows its
+diff, fails loudly.
+-->
+
+# Session Finalize
+
+Adds the session that `end-session` just summarized to the project's two cross-reference lists. Both lists are
+**newest-first**: the new entry goes at the top.
+
+## Configuration
+
+Fill in every value. The skill reads nothing else.
+
+| Setting          | Value                                                        | Example                                         |
+| ---------------- | ------------------------------------------------------------ | ----------------------------------------------- |
+| `nav_file`       | File that holds the navigation array                         | `site.config.mjs`                               |
+| `nav_anchor`     | A line that uniquely identifies the array's opening          | `label: "Sessions",`                            |
+| `nav_entry`      | One entry, with `{date}`, `{nn}`, and `{slug}` placeholders  | `{ label: "{date} Session {nn}", slug: "{slug}" },` |
+| `slug_pattern`   | How a summary path becomes a slug                            | `docs/sessions/session-{date}-{nn}`             |
+| `index_file`     | File that holds the session index table                      | `docs/sessions/index.md`                        |
+| `index_heading`  | The heading the table sits under                             | `## Sessions`                                   |
+| `index_row`      | One row, with placeholders for each column                   | `\| [{date}]({link}) \| {nn} \| {summary} \|`   |
+| `link_base`      | The directory a link in `index_file` is relative to          | `docs/sessions/`                                |
+
+## Inputs
+
+From `end-session`: `date` (`YYYY-MM-DD`), `nn` (two digits), `summary_path`, `branch`.
+
+Run by hand, derive them: `date` and `nn` from the branch name (`session/YYYY-MM-DD-NN`), and `summary_path` from the
+`summary_dir` and `summary_name` in `.claude/session.yaml`.
+
+Stop if `summary_path` does not exist. This skill runs after the summary is written.
+
+## Pre-flight
+
+1. Read `summary_path`, `nav_file`, and `index_file`.
+2. Search both files for the summary's filename stem (`session-{date}-{nn}`). If **both** already carry it, report
+   "already finalized" and stop with no change. If only one carries it, add the entry to the other only.
+3. Confirm `nav_anchor` occurs exactly once in `nav_file` and `index_heading` exactly once in `index_file`. If either
+   occurs zero or several times, stop and name the file — the layout has changed and the right place is not known.
+
+## Step 1 — Prepend the navigation entry
+
+Insert `nav_entry`, with its placeholders filled, as the first item after `nav_anchor`'s array opens. Read the lines
+around the anchor first and match their indentation and trailing-comma style exactly.
+
+## Step 2 — Prepend the index row
+
+Insert `index_row`, filled, as the first data row: immediately after the table's header separator (`| --- | … |`) under
+`index_heading`. The row has the same number of columns as the header. `{link}` is `summary_path` made relative to
+`link_base`.
+
+### The summary cell
+
+The cell is one line: one to four sentences that synthesize the session from the summary's Summary, Changes, and
+Decisions sections.
+
+**Calibrate from prior rows.** Read the three most recent rows before writing. Match their density, tone, and what they
+name — decision identifiers, file paths, components, counts. A row much shorter or much longer than its neighbours is
+wrong even when it is accurate. A trivial session (one fix, no decisions) gets one sentence.
+
+No line breaks inside the cell. Markdown links are allowed. No raw HTML.
+
+## Step 3 — Show the diff
+
+Run `git diff -- {nav_file} {index_file}` and show it. Do not commit: `end-session` commits these edits with the summary.
+
+## Failure modes
+
+- **Anchor or heading not found, or found more than once** — stop and name the file.
+- **Column count of the new row differs from the header** — stop; show the header and the row.
+- **Already finalized** — report it and change nothing. A rerun is always safe.
+
+## Trigger phrases
+
+- "finalize the session indexes"
+- "add session NN to the index"
+- "/session-finalize"

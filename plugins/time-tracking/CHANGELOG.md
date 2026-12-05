@@ -7,6 +7,11 @@ yet done.
 
 - None tracked.
 
+## 1.0.5 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
+
+- **Changed:** both skills note that a `.claude/timelog.yaml` header citing `~/.claude/skills/...` predates plugin
+  installs and should point at the skill's `source:` URL (#45).
+
 ## 1.0.4 — 2026-12-05 — [#46](https://github.com/BinaryInfinityDev/claude-skills/pull/46)
 
 From the review of #46; 1.0.3 was consumed on the branch and never merged as such.

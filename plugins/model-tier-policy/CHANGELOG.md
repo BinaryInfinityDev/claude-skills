@@ -7,6 +7,8 @@ entry that settles one of its items says so.
 
 ## Outstanding
 
+- **Retired.** No new features from 1.10.0 on. The field-report items in #45 (denial wording, the remote `SessionStart`
+  recipe, the stamp hash and `.in_use` files, timing-ledger merges) are closed by the retirement rather than fixed.
 - The frontmatter `Agent(a, b)` allowlist — restricting which roles an orchestrator may spawn from its own definition —
   is deferred: Claude Code does not document how the allowlist composes with nesting, and an undocumented restriction is
   not a boundary (#32).
@@ -19,6 +21,14 @@ entry that settles one of its items says so.
 - `claude plugin marketplace remove NAME` rewrites the consuming project's committed `.claude/settings.json` — a Claude
   Code CLI behaviour, not a plugin defect; the skill's remote section says to check `git diff` after a teardown (#16).
 - `build-analyst` is Gradle-first. Maven support is deliberately absent rather than shipped untested (#7).
+
+## 1.10.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
+
+- **Deprecated** the plugin (#45). Claude projects coordinate threads natively, and a `model:` line in an agent file
+  sets a role's tier without hooks. The plugin keeps working: the reminder hook adds a one-line notice for the person on
+  every launch and resume (not after a compaction), shown in the interface and never entering the model's context;
+  `MODEL_TIER_POLICY_DEPRECATION=quiet` hides it. The installer prints the same notice, and the skill opens with a
+  Deprecation section listing the rules and agents that stand alone and how to remove a hand install.
 
 ## 1.9.2 — 2026-09-13 — [#38](https://github.com/BinaryInfinityDev/claude-skills/pull/38)
 

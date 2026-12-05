@@ -27,6 +27,11 @@ This skill is **project-agnostic**; per-project settings come from `.claude/time
 | `timezone`                   | `UTC`                      | Timesheet timezone (the report is always UTC) |
 | `out_dir`                    | `metrics/`                 | Where the two artifacts are written           |
 
+**Config file headers.** A `.claude/timelog.yaml` written for an earlier, copied install may open with a comment that
+cites `~/.claude/skills/...`. With the plugin installed that path does not exist: the skill is
+`/time-tracking:time-report`, and its source is the `source:` URL in this file's frontmatter. Point the comment there
+when you next edit the file; the keys are unchanged.
+
 ## Event sources — pool all that exist
 
 1. **Session timelines** — the tracking branch written by `session-timelog`
