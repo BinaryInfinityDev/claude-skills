@@ -137,19 +137,23 @@ its own directory. Edit the canonical copy, then re-copy into the plugin.
 
 ## Skill catalog
 
-| Skill                                                                                                                    | Description                                                                                  |
-| ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| [start-session](plugins/git-workflow/skills/start-session/SKILL.md)                                                      | Start or resume a git session branch                                                         |
-| [end-session](plugins/git-workflow/skills/end-session/SKILL.md)                                                          | Finalize a session branch — summary, finalize hook, local merge or PR                        |
-| [stale-branch-sweep](plugins/git-workflow/skills/stale-branch-sweep/SKILL.md)                                            | Prove which remote branches are merged, then delete only an approved list                    |
-| [ingest-artifact](plugins/project-management/skills/ingest-artifact/SKILL.md)                                            | Ingest raw data into a project's artifact store                                              |
-| [record-decision](plugins/project-management/skills/record-decision/SKILL.md)                                            | Record a numbered architecture/design decision                                               |
-| [arda-end-session](skills/arda-end-session/SKILL.md)                                                                     | Project-specific session finalization for Arda Net (reference implementation)                |
-| [session-timelog](plugins/time-tracking/skills/session-timelog/SKILL.md)                                                 | Record a session's own usage as a content-free timeline on a tracking branch                 |
-| [time-report](plugins/time-tracking/skills/time-report/SKILL.md)                                                         | Build a time report + timesheet from timelines, commits, and PRs/issues                      |
-| [model-tier-policy](plugins/model-tier-policy/skills/model-tier-policy/SKILL.md)                                         | Deprecated — an orchestrator coordinates pinned-model agents, hook-enforced                  |
-| [write-in-simplified-technical-english](plugins/technical-writing/skills/write-in-simplified-technical-english/SKILL.md) | ASD-STE100 Simplified Technical English responses — unambiguous language, engineering intact |
-| [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown, with a lossless-rewrite token check                 |
+| Skill                                                                                                                    | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| [start-session](plugins/git-workflow/skills/start-session/SKILL.md)                                                      | Start or resume a git session branch                                                             |
+| [end-session](plugins/git-workflow/skills/end-session/SKILL.md)                                                          | Finalize a session branch — summary, finalize hook, local merge or PR                            |
+| [stale-branch-sweep](plugins/git-workflow/skills/stale-branch-sweep/SKILL.md)                                            | Prove which remote branches are merged, then delete only an approved list                        |
+| [ingest-artifact](plugins/project-management/skills/ingest-artifact/SKILL.md)                                            | Ingest raw data into a project's artifact store                                                  |
+| [record-decision](plugins/project-management/skills/record-decision/SKILL.md)                                            | Record a numbered architecture/design decision                                                   |
+| [write-proposal](plugins/project-management/skills/write-proposal/SKILL.md)                                              | Research that is not yet a decision — banner, findings, design, validation plan, "if accepted"   |
+| [update-tasks](plugins/project-management/skills/update-tasks/SKILL.md)                                                  | Status table per phase, blockers and decision links in notes, completion mirrored to a checklist |
+| [gather-todos](plugins/project-management/skills/gather-todos/SKILL.md)                                                  | Open TODO.md items across repositories in a read-only digest, with a repo registry               |
+| [open-tasks](plugins/project-management/skills/open-tasks/SKILL.md)                                                      | A transient queue of things awaited from someone else, deleted on arrival                        |
+| [arda-end-session](skills/arda-end-session/SKILL.md)                                                                     | Project-specific session finalization for Arda Net (reference implementation)                    |
+| [session-timelog](plugins/time-tracking/skills/session-timelog/SKILL.md)                                                 | Record a session's own usage as a content-free timeline on a tracking branch                     |
+| [time-report](plugins/time-tracking/skills/time-report/SKILL.md)                                                         | Build a time report + timesheet from timelines, commits, and PRs/issues                          |
+| [model-tier-policy](plugins/model-tier-policy/skills/model-tier-policy/SKILL.md)                                         | Deprecated — an orchestrator coordinates pinned-model agents, hook-enforced                      |
+| [write-in-simplified-technical-english](plugins/technical-writing/skills/write-in-simplified-technical-english/SKILL.md) | ASD-STE100 Simplified Technical English responses — unambiguous language, engineering intact     |
+| [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown, with a lossless-rewrite token check                     |
 
 ## Installing a skill
 

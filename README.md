@@ -11,13 +11,13 @@ instead of copy-and-forget.
 /plugin install git-workflow@claude-skills
 ```
 
-| Plugin               | Version                                          | Contents                                                                               |
-| -------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| `model-tier-policy`  | [1.10.0](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks |
-| `git-workflow`       | [1.1.0](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                   |
-| `project-management` | [1.1.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`                                                   |
-| `time-tracking`      | [1.0.5](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                       |
-| `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                   |
+| Plugin               | Version                                          | Contents                                                                                             |
+| -------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `model-tier-policy`  | [1.10.0](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks               |
+| `git-workflow`       | [1.1.0](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                                 |
+| `project-management` | [1.2.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`, `write-proposal`, `update-tasks`, `gather-todos`, `open-tasks` |
+| `time-tracking`      | [1.0.5](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                     |
+| `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                                 |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not
@@ -48,10 +48,14 @@ Copying files by hand still works everywhere and is documented per section below
 
 ### Project Management
 
-| Skill                                                                         | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [ingest-artifact](plugins/project-management/skills/ingest-artifact/SKILL.md) | Ingest raw data into a project's artifact store |
-| [record-decision](plugins/project-management/skills/record-decision/SKILL.md) | Record a numbered architecture/design decision  |
+| Skill                                                                         | Description                                                                                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [ingest-artifact](plugins/project-management/skills/ingest-artifact/SKILL.md) | Ingest raw data into a project's artifact store                                                  |
+| [record-decision](plugins/project-management/skills/record-decision/SKILL.md) | Record a numbered decision; open-decision register; investigations                               |
+| [write-proposal](plugins/project-management/skills/write-proposal/SKILL.md)   | Research that is not yet a decision — banner, findings, design, validation plan, "if accepted"   |
+| [update-tasks](plugins/project-management/skills/update-tasks/SKILL.md)       | Status table per phase, blockers and decision links in notes, completion mirrored to a checklist |
+| [gather-todos](plugins/project-management/skills/gather-todos/SKILL.md)       | Open TODO.md items across repositories in a read-only digest, with a repo registry               |
+| [open-tasks](plugins/project-management/skills/open-tasks/SKILL.md)           | A transient queue of things awaited from someone else, deleted on arrival                        |
 
 ### Time Tracking
 

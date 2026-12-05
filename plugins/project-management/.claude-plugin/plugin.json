@@ -1,7 +1,7 @@
 {
   "name": "project-management",
-  "version": "1.1.0",
-  "description": "Ingest raw data into a project's artifact store; record numbered architecture/design decisions",
+  "version": "1.2.0",
+  "description": "Ingest artifacts; record decisions, open questions, and investigations; write proposals; track tasks, awaited items, and TODOs across repositories",
   "author": {
     "name": "BinaryInfinityDev"
   }
