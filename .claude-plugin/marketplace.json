@@ -29,6 +29,11 @@
       "name": "technical-writing",
       "source": "./plugins/technical-writing",
       "description": "ASD-STE100 Simplified Technical English, and a technical-reference prose standard with a lossless-rewrite token check"
+    },
+    {
+      "name": "verification",
+      "source": "./plugins/verification",
+      "description": "A verification wrapper whose log always ends in one verdict line, with a per-clone lock and a selftest"
     }
   ]
 }

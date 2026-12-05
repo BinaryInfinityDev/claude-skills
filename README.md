@@ -18,6 +18,7 @@ instead of copy-and-forget.
 | `project-management` | [1.2.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`, `write-proposal`, `update-tasks`, `gather-todos`, `open-tasks` |
 | `time-tracking`      | [1.0.5](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                     |
 | `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                                 |
+| `verification`       | [1.0.0](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not
@@ -114,6 +115,12 @@ a coordinator at a seven-line receipt, filing the rest.
 | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | [write-in-simplified-technical-english](plugins/technical-writing/skills/write-in-simplified-technical-english/SKILL.md) | ASD-STE100 responses — short, active-voice, unambiguous; the engineering intact                                                   |
 | [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown — named subjects, complete sentences, size thresholds, and a lossless-rewrite token check |
+
+### Verification
+
+| Skill                                                         | Description                                                                                                    |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [verify-bar](plugins/verification/skills/verify-bar/SKILL.md) | A wrapper whose log always ends in one verdict line — lock before truncate, fresh-only test counts, a selftest |
 
 ## Agents
 

@@ -154,6 +154,7 @@ its own directory. Edit the canonical copy, then re-copy into the plugin.
 | [model-tier-policy](plugins/model-tier-policy/skills/model-tier-policy/SKILL.md)                                         | Deprecated — an orchestrator coordinates pinned-model agents, hook-enforced                      |
 | [write-in-simplified-technical-english](plugins/technical-writing/skills/write-in-simplified-technical-english/SKILL.md) | ASD-STE100 Simplified Technical English responses — unambiguous language, engineering intact     |
 | [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown, with a lossless-rewrite token check                     |
+| [verify-bar](plugins/verification/skills/verify-bar/SKILL.md)                                                            | A verification wrapper whose log always ends in one verdict line, with its selftest              |
 
 ## Installing a skill
 

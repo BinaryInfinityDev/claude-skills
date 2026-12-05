@@ -12,3 +12,8 @@ run_gate() {
 run_gate ./scripts/check-rule-links.sh
 run_gate ./scripts/check-agent-boundaries.sh
 run_gate ./scripts/check-hooks.sh
+
+# The verify-bar selftest takes ~15 seconds, so it runs only when the plugin it tests is staged.
+if git diff --cached --name-only -- plugins/verification | grep -q .; then
+  run_gate ./plugins/verification/skills/verify-bar/references/verify-selftest.sh
+fi
