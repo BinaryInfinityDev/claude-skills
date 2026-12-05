@@ -18,6 +18,8 @@
 #                       every  — run at every position in a stack
 #                       edges  — run on the lowest unmerged PR, the top PR,
 #                                and any PR that is not stacked
+#                       always — run at every position and never reuse, for
+#                                suites that depend on inputs outside the tree
 #   STATUS_PREFIX     commit-status context prefix (default `ci-pass/`)
 #   DEFER_NONLINEAR   `true` (default): when the PR does not contain its base
 #                     and the stack base, run nothing and report why
@@ -107,6 +109,9 @@ for spec in $SUITES; do
     reason="not required in the middle of a stack"
   elif [[ $linear == false && $DEFER_NONLINEAR == true ]]; then
     reason="branch does not contain its base; rebase the stack to test it"
+  elif [[ $policy == always ]]; then
+    run=true
+    reason="policy always: never reused"
   elif [[ -n $match ]] && passed "$match" "$suite"; then
     reuse=$match
     reason="tree $tree already passed $suite at $match"

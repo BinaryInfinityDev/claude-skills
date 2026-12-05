@@ -56,6 +56,7 @@ The gate compares the tree under test with **one** earlier commit — the one a 
 | `pull_request: synchronize` | `github.event.before` — the PR's previous head                  |
 | `push` to `main`            | the merge commit's second parent — the PR head that just merged |
 | `opened`, `reopened`        | none: the suite runs                                            |
+| `merge_group`               | none: a merge queue's group commit always runs                  |
 
 If the candidate's tree equals the head's tree **and** the candidate carries `ci-pass/<suite>` = `success`, the suite is
 skipped and the reuse is recorded. Anything else runs the suite. The trees are read through the API (`git/commits/{sha}`
@@ -81,6 +82,7 @@ Each suite carries a policy in `SUITES`:
 - `every` — runs (or is reused) at every position. Use for fast suites.
 - `edges` — runs only for `lowest-unmerged`, `top`, and `unstacked`. Use for slow suites. A middle PR's tree is a prefix
   of the top's, and the suite runs on it anyway when it becomes the lowest unmerged PR, before it can merge.
+- `always` — runs at every position and is never reused. Use for suites that read inputs outside the tree.
 
 A middle PR that becomes the lowest unmerged has no `edges` ledger entry for its tree, so that suite runs then — once —
 and its `every` suites are reused.
@@ -126,8 +128,8 @@ the stack. The semi-linear merge settings themselves are in the `stacked-prs` sk
 
 The tree is the whole repository content, workflow files included, so a change to the workflow or a lockfile reruns
 everything. It does not cover inputs from outside the tree: runner image updates, secrets, external services, the date.
-If a suite depends on one of those, either give it policy `every` and accept the reuse, or remove it from `SUITES` and
-let it run unconditionally as its own job.
+Give a suite that depends on one of those the policy `always`: it runs at every position and is never reused, and the
+verdict still requires it to pass.
 
 Only the immediately replaced commit is a candidate. If two pushes land while a run is in flight, the cancelled run
 leaves no ledger entry and the next run tests for real. That costs a run; it never skips one.
@@ -135,8 +137,9 @@ leaves no ledger entry and the next run tests for real. That costs a run; it nev
 The suite jobs check out `needs.gate.outputs.head` — the PR head — not the default `refs/pull/N/merge`. On semi-linear
 history the head tree is what merges, and in a stack the merge ref of an upper PR is relative to the branch below.
 
-Stacks are same-repository only, so the `statuses: write` token is always available; a PR from a fork runs with a
-read-only token, cannot write the ledger, and simply always runs.
+Stacks are same-repository only, so a stacked PR's token can always write the ledger. An ordinary PR from a fork runs
+with a read-only token: its suites run and count, the verdict warns that it could not record them, and nothing from it
+is ever reused.
 
 ---
 
