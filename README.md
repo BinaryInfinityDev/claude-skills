@@ -8,16 +8,16 @@ instead of copy-and-forget.
 
 ```
 /plugin marketplace add BinaryInfinityDev/claude-skills
-/plugin install model-tier-policy@claude-skills
+/plugin install git-workflow@claude-skills
 ```
 
-| Plugin               | Version                                          | Contents                                                                                        |
-| -------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `model-tier-policy`  | [1.9.2](plugins/model-tier-policy/CHANGELOG.md)  | The tier-policy skill, eleven pinned-model agents, and the three hooks with their reminder text |
-| `git-workflow`       | [1.0.2](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`                                                                  |
-| `project-management` | [1.1.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`                                                            |
-| `time-tracking`      | [1.0.4](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                |
-| `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                            |
+| Plugin               | Version                                          | Contents                                                                               |
+| -------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| `model-tier-policy`  | [1.10.0](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks |
+| `git-workflow`       | [1.0.2](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`                                                         |
+| `project-management` | [1.1.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`                                                   |
+| `time-tracking`      | [1.0.4](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                       |
+| `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                   |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not
@@ -65,6 +65,11 @@ per-day timesheet — on demand, at sprint review, or on a schedule. Once a repo
 folded into a consolidated CSV and the tracking branch cleared.
 
 ### Model Budget
+
+> **Deprecated.** `model-tier-policy` keeps working for existing installs and gets no new features. Claude projects
+> coordinate work across threads natively, and a `model:` line in an agent file pins a role's tier without hooks. The
+> rules it relied on stand alone in the rule catalog below, and its agent files can be copied one at a time. The skill's
+> Deprecation section says how to remove it.
 
 | Skill                                                                            | Description                                                                                             |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |

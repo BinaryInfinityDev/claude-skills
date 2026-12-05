@@ -8,7 +8,7 @@
     {
       "name": "model-tier-policy",
       "source": "./plugins/model-tier-policy",
-      "description": "An Opus 5 orchestrator coordinates a team of pinned-model agents; Fable 5 plans; Opus 5 / Sonnet 5 execute — hook-enforced"
+      "description": "Deprecated — superseded by Claude projects and subagent model pinning. Pinned-model agent team with hook-enforced tier split"
     },
     {
       "name": "git-workflow",

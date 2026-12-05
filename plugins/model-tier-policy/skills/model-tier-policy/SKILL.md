@@ -1,14 +1,45 @@
 ---
 name: model-tier-policy
 description:
-  Split work across model tiers — an Opus 5 orchestrator session coordinates a team of pinned-model agents; Fable 5 does
-  the thinking and planning; Opus 5 (or Sonnet 5) does everything procedural. Use when setting up or operating a session
-  that must be frugal with premium-model usage limits, when the user says "Fable plans, Opus executes", asks for an
-  orchestrator session, or invokes /model-tier-policy.
+  DEPRECATED — kept working for existing installs, no new features. Split work across model tiers — an Opus 5
+  orchestrator session coordinates a team of pinned-model agents; Fable 5 does the thinking and planning; Opus 5 (or
+  Sonnet 5) does everything procedural. Use when setting up or operating a session that must be frugal with
+  premium-model usage limits, when the user says "Fable plans, Opus executes", asks for an orchestrator session, or
+  invokes /model-tier-policy.
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/model-tier-policy/skills/model-tier-policy/SKILL.md
 ---
 
 # Model Tier Policy
+
+> **Deprecated as of 1.10.0.** This plugin keeps working for anyone who has it installed, and every session start says
+> so once. It receives fixes only if something breaks, and no new features. See [Deprecation](#deprecation) for what
+> replaces it and how to remove it.
+
+## Deprecation
+
+The plugin set out to keep a premium model coordinating while cheaper models did the work, and to enforce that split
+with hooks. Two things now do this better:
+
+- **Claude projects** (claude.ai) give one coordinator per project and one thread per piece of work. Each thread holds
+  its own context and reports back; the coordinator's context never fills with the work. That is the topology this
+  plugin approximated with an orchestrator session, receipts, and a read budget.
+- **Subagent model pinning** — a `model:` line in an agent file — sets the tier per role with no hook at all. An agent
+  file from this plugin still works copied on its own, without the guard.
+
+What stays useful on its own, without this plugin:
+
+| Piece                                                                           | Where it lives now                                       |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `owner-merges` — the agent never merges                                         | `rules/authority/` in the catalog                        |
+| `coordination-artifacts`, `state-discipline`, `multi-agent-hygiene`             | `rules/coordination/` in the catalog                     |
+| `worktree-builds` — long builds in their own worktree                           | `rules/build-discipline/` in the catalog                 |
+| The agent definitions (`architect`, `executor`, `build-runner`, `git-steward`…) | `plugins/model-tier-policy/agents/` — copy one by itself |
+
+To remove the plugin: `/plugin uninstall model-tier-policy@claude-skills`. A hand install also left
+`.claude/rules/model-tier-policy.md`, `.claude/model-tier-policy.json`, `.claude/model-tier-policy.version`, and the
+hook entries in `.claude/settings.json`; delete them, and the hook and agent copies under `.claude/hooks/` and
+`.claude/agents/` if the installer wrote them. Set `MODEL_TIER_POLICY_DEPRECATION=quiet` to keep the plugin and hide the
+session-start notice.
 
 Keep the premium reasoning tier (**Fable 5**) doing only what it is uniquely good at — judgement, architecture,
 planning, review — and push every mechanical step down to **Opus 5** (preferred) or **Sonnet 5**.

@@ -143,7 +143,7 @@ its own directory. Edit the canonical copy, then re-copy into the plugin.
 | [arda-end-session](skills/arda-end-session/SKILL.md)                                                                     | Project-specific session finalization for Arda Net (reference implementation)                |
 | [session-timelog](plugins/time-tracking/skills/session-timelog/SKILL.md)                                                 | Record a session's own usage as a content-free timeline on a tracking branch                 |
 | [time-report](plugins/time-tracking/skills/time-report/SKILL.md)                                                         | Build a time report + timesheet from timelines, commits, and PRs/issues                      |
-| [model-tier-policy](plugins/model-tier-policy/skills/model-tier-policy/SKILL.md)                                         | An Opus 5 orchestrator coordinates; Fable 5 plans; Opus 5 / Sonnet 5 execute — hook-enforced |
+| [model-tier-policy](plugins/model-tier-policy/skills/model-tier-policy/SKILL.md)                                         | Deprecated — an orchestrator coordinates pinned-model agents, hook-enforced                  |
 | [write-in-simplified-technical-english](plugins/technical-writing/skills/write-in-simplified-technical-english/SKILL.md) | ASD-STE100 Simplified Technical English responses — unambiguous language, engineering intact |
 | [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown, with a lossless-rewrite token check                 |
 

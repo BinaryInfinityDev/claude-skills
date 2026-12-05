@@ -89,7 +89,7 @@ def run_hook(script, payload, env_extra=None):
     (MODEL_TIER_DEBUG makes the wrapper print the traceback), and that is a failure of its own: without it an
     "allowed" verdict and a crash look identical — the #31 finding-2 shape, inside the gate."""
     env = dict(os.environ)
-    for key in ("MODEL_TIER_POLICY", "MODEL_TIER_ORCHESTRATOR", "CLAUDE_PLUGIN_ROOT"):
+    for key in ("MODEL_TIER_POLICY", "MODEL_TIER_ORCHESTRATOR", "CLAUDE_PLUGIN_ROOT", "MODEL_TIER_POLICY_DEPRECATION"):
         env.pop(key, None)
     env["CLAUDE_PROJECT_DIR"] = payload["cwd"]
     env["HOME"] = payload["cwd"]
@@ -328,6 +328,21 @@ fresh, tr_f = make_repo({"orchestrator_mode": True}, None)
 sess = "f" + RUN
 pend = context(fresh, tr_f, "SessionStart", sess, source="startup")
 check("reminder: no assistant entry at SessionStart -> pending anchor", "posture pending" in pend and unfilled(pend) == [])
+
+
+def notice(event, session, env_extra=None, **extra):
+    payload = {"cwd": fresh, "transcript_path": tr_f, "hook_event_name": event, "session_id": session}
+    payload.update(extra)
+    return (run_hook(CTX, payload, env_extra=env_extra) or {}).get("systemMessage", "")
+
+
+check("deprecation: SessionStart(startup) shows the notice to the person",
+      "deprecated" in notice("SessionStart", "d1" + RUN, source="startup"))
+check("deprecation: SessionStart(resume) shows it too", "deprecated" in notice("SessionStart", "d2" + RUN, source="resume"))
+check("deprecation: SessionStart(compact) stays quiet", notice("SessionStart", "d3" + RUN, source="compact"), "")
+check("deprecation: UserPromptSubmit never carries it", notice("UserPromptSubmit", "d4" + RUN, prompt_id="p1"), "")
+check("deprecation: MODEL_TIER_POLICY_DEPRECATION=quiet hides it",
+      notice("SessionStart", "d5" + RUN, env_extra={"MODEL_TIER_POLICY_DEPRECATION": "quiet"}, source="startup"), "")
 pend2 = context(fresh, tr_f, "UserPromptSubmit", sess, prompt="p1")
 check("reminder: first prompt still unknown -> pending", "posture pending" in pend2)
 write(tr_f, json.dumps({"type": "assistant", "message": {"model": "claude-opus-5"}}) + "\n")
