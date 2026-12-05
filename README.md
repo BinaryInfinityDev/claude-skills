@@ -164,9 +164,10 @@ Rules are grouped by category: `rules/{category}/{rule-name}.md`.
 
 ### Git Etiquette
 
-| Rule                                                              | Description                                                                                      |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [semi-linear-history](rules/git-etiquette/semi-linear-history.md) | Branch, rebase onto base, merge with a merge commit — plus commit style and force-push etiquette |
+| Rule                                                              | Description                                                                                                            |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| [semi-linear-history](rules/git-etiquette/semi-linear-history.md) | Branch, rebase onto base, merge with a merge commit — plus commit style, draft-versus-ready, and an importable ruleset |
+| [linear-history](rules/git-etiquette/linear-history.md)           | The sibling for repos that squash or rebase only — an importable ruleset and a based-on-tip CI check                   |
 
 ### Build Discipline
 
@@ -205,9 +206,24 @@ worktree and lock mechanics assume its session-side conventions; other repos can
 
 ### Documentation
 
-| Rule                                                      | Description                                                                                                   |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [citing-evidence](rules/documentation/citing-evidence.md) | No line numbers in committed prose — anchors, symbols, or quoted snippets; reference documents name no ticket |
+| Rule                                                                      | Description                                                                                                                |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [citing-evidence](rules/documentation/citing-evidence.md)                 | No line numbers in committed prose — anchors, symbols, or quoted snippets; reference documents name no ticket              |
+| [text-canonical-diagrams](rules/documentation/text-canonical-diagrams.md) | Text first, embedded accessibly; the visual adds no facts; light and dark renders, the dark one generated                  |
+| [docs-in-sync](rules/documentation/docs-in-sync.md)                       | Which document updates on which trigger; docs commit with code; questions resolved in place; a human-only config checklist |
+
+### External Stores
+
+| Rule                                                | Description                                                                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| [sync-safety](rules/external-stores/sync-safety.md) | Changing a device, sync folder, or other store outside git — back up, close the app, archive-verify-remove, hold before delete |
+
+### CI
+
+| Rule                                                             | Description                                                                                           |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [generated-artifact-drift](rules/ci/generated-artifact-drift.md) | Regenerate, then fail on a diff — locally and in CI, with a pinned generator                          |
+| [line-endings](rules/ci/line-endings.md)                         | `git add --renormalize .` in CI catches commits made around `.gitattributes`, such as through the API |
 
 ## Installing a rule
 
