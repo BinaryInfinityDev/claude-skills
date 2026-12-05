@@ -41,7 +41,15 @@ verdict() {
   local result=$1 reason=${2:-} code
   [ "$verdict_written" = 1 ] && return
   verdict_written=1
-  if [ -n "${child:-}" ] && kill -0 "$child" 2>/dev/null; then kill -TERM "$child" 2>/dev/null; fi
+  # Reap the command before the verdict: output it writes while cleaning up must land above the verdict line, and the
+  # lock must not be released while it still runs. It gets KILL_GRACE seconds to exit on TERM, then KILL.
+  if [ -n "${child:-}" ] && kill -0 "$child" 2>/dev/null; then
+    kill -TERM "$child" 2>/dev/null
+    local waited=0
+    while kill -0 "$child" 2>/dev/null && [ "$waited" -lt "${KILL_GRACE:-10}" ]; do sleep 1; waited=$((waited + 1)); done
+    kill -0 "$child" 2>/dev/null && kill -KILL "$child" 2>/dev/null
+    wait "$child" 2>/dev/null
+  fi
   local line="VERDICT: $result mode=$mode tests=$tests start=$start_iso wall=$(( $(date +%s) - start_s ))s"
   [ -n "$reason" ] && line="$line reason=$reason"
   if [ -n "$log" ] && [ "${lock_held:-0}" = 1 ]; then echo "$line" >>"$log"; fi
@@ -78,6 +86,11 @@ if ! mkdir "$lockdir" 2>/dev/null; then
   holder=$(cat "$lockdir/pid" 2>/dev/null || echo "")
   if [ -n "$holder" ] && kill -0 "$holder" 2>/dev/null; then
     verdict REFUSED "another-run-holds-the-lock:pid-$holder"
+  fi
+  # No PID yet is an acquisition in progress: another run made the directory and has not written its PID. Only a
+  # PID-less lock older than a minute — a run that died between the two steps — is reclaimed.
+  if [ -z "$holder" ] && [ -z "$(find "$lockdir" -maxdepth 0 -mmin +1 2>/dev/null)" ]; then
+    verdict REFUSED lock-acquisition-in-progress
   fi
   rm -rf "$lockdir"
   mkdir "$lockdir" 2>/dev/null || verdict REFUSED lock-race

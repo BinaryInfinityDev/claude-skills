@@ -8,6 +8,12 @@ yet done.
 - None tracked. `arda-end-session`, the project-specific finalizer that `end-session` generalizes, stays unpackaged
   under the repo's top-level `skills/` as a reference implementation.
 
+## 1.1.1 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
+
+- **Fixed:** `stale-branch-sweep` counts a branch `squash-merged` only when its PR merged into the default branch and
+  the PR's merge commit is an ancestor of it. A squash into another base proved nothing about the default branch.
+  Codex's review of 1.1.0, which was fetchable on the branch.
+
 ## 1.1.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 From the #45 sweep of consuming repositories.

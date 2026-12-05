@@ -49,16 +49,16 @@ JSON, because the hook parses it with no dependencies: `~/.claude/attention-noti
     { "type": "webhook", "url": "https://hooks.example.com/claude" },
     { "type": "command", "command": "/usr/local/bin/my-notifier" }
   ],
-  "types": { "idle_prompt": "off", "Stop": "normal" }
+  "types": { "idle_prompt": "off", "stop": "normal" }
 }
 ```
 
-| Key               | Meaning                                                                                            |
-| ----------------- | -------------------------------------------------------------------------------------------------- |
-| `min_urgency`     | `low`, `normal` (default), or `high` — the floor for channels that set none                        |
-| `timeout_seconds` | Per channel. Each channel runs in its own thread; a slow or failing one never blocks another       |
-| `channels`        | Default: one `desktop` channel                                                                     |
-| `types`           | Per-type urgency override (`low`, `normal`, `high`, or `off`); the key for a turn ending is `stop` |
+| Key               | Meaning                                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `min_urgency`     | `low`, `normal` (default), or `high` — the floor for channels that set none                                               |
+| `timeout_seconds` | Per channel. Each channel runs in its own thread; a slow or failing one never blocks another                              |
+| `channels`        | Default: one `desktop` channel                                                                                            |
+| `types`           | Per-type urgency override (`low`, `normal`, `high`, or `off`); keys match case-insensitively, and a turn ending is `stop` |
 
 ### Channels
 

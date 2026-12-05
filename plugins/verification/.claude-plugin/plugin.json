@@ -1,6 +1,6 @@
 {
   "name": "verification",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A verification wrapper whose log always ends in one verdict line — PASS, FAIL, REFUSED, or KILLED — with a per-clone lock and a selftest",
   "author": {
     "name": "BinaryInfinityDev"

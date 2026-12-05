@@ -87,6 +87,15 @@ echo "$dead" >"$(common "$r")/verify.lock/pid"
 out=$(run "$r"); code=$?
 check "stale lock: reclaimed, run passes" $([ $code = 0 ]; echo $?)
 
+# 5b. A lock directory with no PID yet is an acquisition in progress, not a dead holder.
+r=$(repo racing "true")
+mkdir -p "$(common "$r")/verify.lock"
+out=$(run "$r"); code=$?
+check "racing lock: a PID-less fresh lock is refused, not reclaimed" $([ $code = 2 ] && [[ $out == *lock-acquisition-in-progress* ]] && [ -d "$(common "$r")/verify.lock" ]; echo $?)
+touch -d '2 minutes ago' "$(common "$r")/verify.lock"
+out=$(run "$r"); code=$?
+check "racing lock: a PID-less lock older than a minute is reclaimed" $([ $code = 0 ]; echo $?)
+
 # 6. A killed run still writes its verdict line.
 r=$(repo kill "sleep 30")
 (cd "$r" && exec "$VERIFY") >"$sandbox/kill.out" &
@@ -97,6 +106,17 @@ wait $victim; code=$?
 check "killed: exit 3" $([ $code = 3 ]; echo $?)
 check "killed: log ends in KILLED" $([[ "$(last "$(common "$r")/verify.log")" == "VERDICT: KILLED "* ]]; echo $?)
 check "killed: the lock is released" $([ ! -d "$(common "$r")/verify.lock" ]; echo $?)
+
+# 6b. A command that cleans up on TERM is reaped first: its cleanup output lands above the verdict.
+r=$(repo cleanup "trap 'sleep 1; echo cleaned-up; exit 0' TERM; sleep 30 & wait")
+(cd "$r" && exec "$VERIFY") >/dev/null &
+victim=$!
+sleep 2
+kill -TERM $victim
+wait $victim
+sleep 2 # a command still running after the verdict would write its cleanup line here
+check "killed: the command's cleanup output precedes the verdict" \
+  $(grep -q cleaned-up "$(common "$r")/verify.log" && [[ "$(last "$(common "$r")/verify.log")" == "VERDICT: KILLED "* ]]; echo $?)
 
 # 7. Tests are counted only from fresh result files, and zero tests is a FAIL.
 r=$(repo zero "true" "results/*.xml")

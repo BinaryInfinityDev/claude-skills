@@ -14,12 +14,12 @@ instead of copy-and-forget.
 | Plugin               | Version                                          | Contents                                                                                             |
 | -------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
 | `model-tier-policy`  | [1.10.0](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks               |
-| `git-workflow`       | [1.1.0](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                                 |
+| `git-workflow`       | [1.1.1](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                                 |
 | `project-management` | [1.2.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`, `write-proposal`, `update-tasks`, `gather-todos`, `open-tasks` |
 | `time-tracking`      | [1.0.5](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                     |
 | `technical-writing`  | [1.2.0](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`, `diagram-pipeline`             |
-| `verification`       | [1.0.0](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
-| `attention-notify`   | [1.0.0](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                             |
+| `verification`       | [1.0.1](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
+| `attention-notify`   | [1.0.1](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                             |
 | `usage-window`       | [1.0.0](plugins/usage-window/CHANGELOG.md)       | `usage-window`                                                                                       |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed

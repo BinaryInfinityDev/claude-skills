@@ -125,7 +125,9 @@ def main():
     kind = found[0]
     cwd = payload.get("cwd") or os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
     cfg = load_config(cwd)
-    urgency = (cfg.get("types") or {}).get(kind) or URGENCY.get(kind, "high")
+    # Override keys match case-insensitively: a config that writes `Stop` after the hook event's name means `stop`.
+    overrides = {str(k).lower(): v for k, v in (cfg.get("types") or {}).items()}
+    urgency = overrides.get(kind.lower()) or URGENCY.get(kind, "high")
     if urgency == "off" or urgency not in LEVELS:
         return
     project = os.path.basename(os.path.normpath(cwd)) or cwd

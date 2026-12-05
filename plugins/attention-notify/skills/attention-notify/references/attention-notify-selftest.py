@@ -91,6 +91,8 @@ check("stop: notifies when the floor allows low", any(p == "/hook" for p, _, _ i
 check("stop: the assistant's text is never sent", "SECRET TEXT" not in bodies)
 proc, _ = run({"hook_event_name": "Stop", "stop_hook_active": False}, cfg)
 check("stop: below the default floor, nothing is sent", received == [])
+proc, _ = run({"hook_event_name": "Stop", "stop_hook_active": False}, dict(cfg, types={"Stop": "normal"}))
+check("types override: keys match case-insensitively, so Stop raises a turn ending", any(p == "/hook" for p, _, _ in received))
 proc, _ = run({"hook_event_name": "Stop", "background_tasks": [{"id": "t1"}]}, dict(cfg, min_urgency="low"))
 check("stop: background work in flight means a pause, not a finish", received == [])
 proc, _ = run({"hook_event_name": "Stop", "stop_hook_active": True}, dict(cfg, min_urgency="low"))

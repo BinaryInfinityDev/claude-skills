@@ -47,16 +47,19 @@ This skill is **project-agnostic**. It reads `.claude/branches.yaml` if present.
 For every `refs/remotes/{remote}/*` except `HEAD`, the default branch, and `protected`, take the first test that
 answers:
 
-| Class           | Test                                                                                     | Meaning                                      |
-| --------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------- |
-| `merged`        | `git merge-base --is-ancestor {branch} {remote}/{default}` exits 0                       | Every commit is on the default branch        |
-| `patch-merged`  | `git cherry {remote}/{default} {branch}` prints no `+` line                              | Every change landed by rebase or cherry-pick |
-| `squash-merged` | A merged pull request has this branch as its head and its head SHA equals the branch tip | Landed as a squash; the PR is the evidence   |
-| `unmerged`      | Anything else                                                                            | Has work the default branch lacks — keep     |
+| Class           | Test                                                                                                                                                                       | Meaning                                                          |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `merged`        | `git merge-base --is-ancestor {branch} {remote}/{default}` exits 0                                                                                                         | Every commit is on the default branch                            |
+| `patch-merged`  | `git cherry {remote}/{default} {branch}` prints no `+` line                                                                                                                | Every change landed by rebase or cherry-pick                     |
+| `squash-merged` | A merged pull request into the default branch has this branch as its head, its head SHA equals the branch tip, and its merge commit is an ancestor of `{remote}/{default}` | Landed as a squash; the PR and its merge commit are the evidence |
+| `unmerged`      | Anything else                                                                                                                                                              | Has work the default branch lacks — keep                         |
 
 `git cherry` compares patch IDs, so it catches a branch that was rebased and merged; it cannot see a squash, which is
-why the pull-request test exists. A pull request whose head SHA differs from the branch tip means commits were pushed
-after the merge: classify the branch `unmerged`.
+why the pull-request test exists. All three conditions are required. A pull request merged into another base — a
+`develop` or a release branch — proves nothing about the default branch, and protected bases are not themselves
+classified, so nothing else would catch it. The ancestor check on the PR's `merge_commit_sha` is the proof that the
+squash actually arrived. A pull request whose head SHA differs from the branch tip means commits were pushed after the
+merge: classify the branch `unmerged`.
 
 ### Families are re-derived, never remembered
 

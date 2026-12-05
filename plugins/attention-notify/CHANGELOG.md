@@ -8,6 +8,12 @@ yet done.
 - No native Windows desktop channel; a `command` channel covers it.
 - The `desktop` channel is not covered by the selftest, which runs headless.
 
+## 1.0.1 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
+
+- **Fixed:** `types` override keys match case-insensitively, and the skill's example uses `stop`. The example's `"Stop"`
+  was ignored, so it silenced completion notices it meant to raise. Codex's review of 1.0.0, which was fetchable on the
+  branch.
+
 ## 1.0.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 - **Added:** the plugin (#45). `Notification` and `Stop` hooks map each event to an urgency — an unknown type maps to

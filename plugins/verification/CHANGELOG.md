@@ -8,6 +8,14 @@ yet done.
 - `verify.sh` signals the command it started, not that command's own children. A process-group kill needs `setsid`,
   which is not on every platform the script runs on.
 
+## 1.0.1 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
+
+- **Fixed:** a lock directory with no PID yet is an acquisition in progress and is refused, not reclaimed; only a
+  PID-less lock older than a minute is. Two runs starting together could both proceed.
+- **Fixed:** on a signal, the wrapper waits for its command to exit (TERM, then KILL after `KILL_GRACE` seconds,
+  default 10) before writing the verdict and releasing the lock, so cleanup output never follows the verdict line.
+  Codex's review of 1.0.0, which was fetchable on the branch.
+
 ## 1.0.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 - **Added:** `verify-bar` — `verify.sh`, the reference implementation of the verdict-lines rule's wrapper contract, and
