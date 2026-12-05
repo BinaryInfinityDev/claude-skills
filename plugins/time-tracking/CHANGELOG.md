@@ -7,6 +7,18 @@ yet done.
 
 - None tracked.
 
+## 1.0.4 — 2026-12-05 — [#46](https://github.com/BinaryInfinityDev/claude-skills/pull/46)
+
+From the review of #46; 1.0.3 was consumed on the branch and never merged as such.
+
+- **Fixed:** `record_timelog.sh` stops when a step inside its worktree fails. The 1.0.3 push-failure fix wrapped the
+  worktree subshell in `( ... ) || flag`, and a subshell on the left of `||` runs with `set -e` ignored, so a failed
+  copy or a commit rejected by a hook fell through to the push and to "done". The subshell's status is now collected and
+  the worktree is still removed on every path.
+- **Fixed:** `build_time_report.py` keeps a zero-length block that never crossed midnight. The 1.0.3 midnight fix
+  dropped every zero-length block, so `--lead-active 0` over isolated events left no active days and the report failed
+  with a division by zero.
+
 ## 1.0.3 — 2026-11-28 — [#46](https://github.com/BinaryInfinityDev/claude-skills/pull/46)
 
 Fixes carried back from a consuming repository's copy of the two scripts

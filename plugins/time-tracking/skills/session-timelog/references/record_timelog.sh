@@ -61,7 +61,12 @@ if git rev-parse --verify --quiet "refs/heads/$BRANCH" >/dev/null; then
 else
   git worktree add "$WT" -b "$BRANCH" "$REMOTE/$BRANCH" --quiet
 fi
+# The worktree must be removed whether or not recording succeeds, so the subshell's status is collected rather than
+# left to `set -e`. It is NOT written as `( ... ) || flag`: a subshell on the left of `||` runs with `set -e`
+# ignored throughout its body, so a failed copy or a rejected commit would fall through to the push and to "done".
+set +e
 (
+  set -e
   cd "$WT"
   git pull --ff-only "$REMOTE" "$BRANCH" 2>/dev/null || true
   mkdir -p timelines
@@ -81,7 +86,12 @@ fi
       exit 1
     fi
   fi
-) || PUSH_FAILED=1
+)
+RECORD_RC=$?
+set -e
 git worktree remove --force "$WT"
-[ -z "${PUSH_FAILED:-}" ] || exit 1
+if [ "$RECORD_RC" -ne 0 ]; then
+  echo "ERROR: recording failed (exit $RECORD_RC) — timeline NOT recorded" >&2
+  exit 1
+fi
 echo "done: timelines on branch $BRANCH (no PR — consumed by the time-report skill)"

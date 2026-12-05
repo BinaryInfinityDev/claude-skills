@@ -25,7 +25,7 @@
 #   req     a requirement identifier, `REQ-<AREA>-<n>` or `REQ-<AREA>-<n>.<k>`
 #   issue   an issue or pull request reference, `#<n>` or a GitHub issue or pull URL
 #   count   a `count:` marker
-#   bold    the content of a bold span
+#   bold    the content of a bold span, written with `**` or with `__`
 #   number  a number outside the classes above
 #   modal   one of the words must, never, only, every, always
 #   fence   a non-blank line of a fenced code block, its indentation inside the block kept
@@ -315,6 +315,18 @@ function paragraph(raw,    rest, at, tok, start, len, c, prev, lower, word, ms, 
         rest = substr(rest, start + 2)
         len = index(rest, "**")
         if (len == 0) break
+        emit("bold", substr(rest, 1, len - 1))
+        rest = substr(rest, len + 2)
+    }
+    # the underscore form of a bold span. An opening `__` that continues a word, as in `snake__case`, opens nothing.
+    rest = flat
+    while ((start = index(rest, "__")) > 0) {
+        before = (start > 1) ? substr(rest, start - 1, 1) : " "
+        rest = substr(rest, start + 2)
+        if (before ~ /[A-Za-z0-9_]/) continue
+        len = index(rest, "__")
+        if (len == 0) break
+        if (len == 1 || substr(rest, 1, 1) ~ /[ \t_]/) continue
         emit("bold", substr(rest, 1, len - 1))
         rest = substr(rest, len + 2)
     }

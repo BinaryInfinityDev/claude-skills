@@ -11,6 +11,13 @@ yet done.
 - The skill's `source:` names this repository. The attribution of the original text it was contributed from was left to
   be recorded when #19 landed and has not been (#21).
 
+## 1.1.1 — 2026-12-05 — [#46](https://github.com/BinaryInfinityDev/claude-skills/pull/46)
+
+From the review of #46; 1.1.0 was consumed on the branch and never merged as such.
+
+- **Fixed:** `doc-tokens.sh` counts a bold span written with `__` as well as with `**`. A rewrite that removed an
+  underscore-delimited bold claim previously compared as "no token fell". An underscore run inside a word opens no span.
+
 ## 1.1.0 — 2026-11-28 — [#46](https://github.com/BinaryInfinityDev/claude-skills/pull/46)
 
 - **Added:** `technical-reference-prose` — a writing standard for authored markdown: three style rules (no ambiguous

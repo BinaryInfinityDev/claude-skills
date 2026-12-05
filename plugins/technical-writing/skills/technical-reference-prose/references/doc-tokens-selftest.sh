@@ -160,6 +160,16 @@ check_extraction "a fragment after a slash is no issue reference" lacks_class_to
 check_extraction "a hash after a letter is no issue reference" lacks_class_token "$C" issue '#5'
 check_extraction "a count marker is counted" has_token "$C" 1 count '<!-- count:docs/definedItems -->'
 check_extraction "a bold span split by a line break is one token" has_token "$C" 1 bold 'bold span split across a line break'
+
+# The underscore form of bold is bold too, and an underscore run inside a word opens no span.
+printf 'The service __rejects expired credentials__, and snake__case__name and ____ are not bold.\n' >"$SANDBOX/under.md"
+"$TOKENS" tokens "$SANDBOX/under.md" >"$SANDBOX/under.counts"
+check_extraction "an underscore-delimited bold span is counted" has_token "$SANDBOX/under.counts" 1 bold 'rejects expired credentials'
+if [[ $(grep -c "$TAB"bold"$TAB" "$SANDBOX/under.counts") -eq 1 ]]; then
+    pass "an underscore run inside a word opens no bold span"
+else
+    fail "an underscore run inside a word opens no bold span" "$(grep "$TAB"bold"$TAB" "$SANDBOX/under.counts")"
+fi
 check_extraction "a decimal is one number" has_token "$C" 1 number '7.5'
 check_extraction "a grouped number is one number" has_token "$C" 1 number '2,500'
 check_extraction "a number inside a word is no number" lacks_class_token "$C" number '0'

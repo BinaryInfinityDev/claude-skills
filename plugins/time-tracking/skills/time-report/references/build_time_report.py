@@ -113,11 +113,15 @@ def split_by_day(bs, tz):
     db = defaultdict(list)
     for s, e in bs:
         s, e = s.astimezone(tz), e.astimezone(tz)
+        crossed = False
         while s.date() < e.date():
             nxt = datetime.combine(s.date() + timedelta(days=1), time(0), tzinfo=tz)
             db[s.date()].append((s, nxt))
             s = nxt
-        if s < e:  # an end of exactly midnight belongs wholly to the prior day: no zero-length tail
+            crossed = True
+        # An end of exactly midnight belongs wholly to the prior day: no zero-length tail. A block that never
+        # crossed midnight is kept even at zero length — a lone event with no lead-in is still a day of activity.
+        if s < e or not crossed:
             db[s.date()].append((s, e))
     return db
 
