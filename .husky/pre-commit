@@ -17,3 +17,6 @@ run_gate ./scripts/check-hooks.sh
 if git diff --cached --name-only -- plugins/verification | grep -q .; then
   run_gate ./plugins/verification/skills/verify-bar/references/verify-selftest.sh
 fi
+if git diff --cached --name-only -- plugins/technical-writing/skills/diagram-pipeline | grep -q .; then
+  run_gate ./plugins/technical-writing/skills/diagram-pipeline/references/diagrams-selftest.sh
+fi

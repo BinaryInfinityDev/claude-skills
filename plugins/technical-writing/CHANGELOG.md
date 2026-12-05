@@ -11,6 +11,12 @@ yet done.
 - The skill's `source:` names this repository. The attribution of the original text it was contributed from was left to
   be recorded when #19 landed and has not been (#21).
 
+## 1.2.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
+
+- **Added:** `diagram-pipeline` — `diagrams.py` generates each `<name>-dark` source from its `<name>-light` source
+  through a configured palette map (one pass, so swaps do not chain; an unmapped colour fails), renders both with the
+  repository's configured command, and has a `check` mode for CI. The render tool is configured, never bundled (#45).
+
 ## 1.1.1 — 2026-12-05 — [#46](https://github.com/BinaryInfinityDev/claude-skills/pull/46)
 
 From the review of #46; 1.1.0 was consumed on the branch and never merged as such.

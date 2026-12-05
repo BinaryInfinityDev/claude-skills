@@ -17,7 +17,7 @@ instead of copy-and-forget.
 | `git-workflow`       | [1.1.0](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                                 |
 | `project-management` | [1.2.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`, `write-proposal`, `update-tasks`, `gather-todos`, `open-tasks` |
 | `time-tracking`      | [1.0.5](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                     |
-| `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                                 |
+| `technical-writing`  | [1.2.0](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`, `diagram-pipeline`             |
 | `verification`       | [1.0.0](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
@@ -115,6 +115,7 @@ a coordinator at a seven-line receipt, filing the rest.
 | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | [write-in-simplified-technical-english](plugins/technical-writing/skills/write-in-simplified-technical-english/SKILL.md) | ASD-STE100 responses — short, active-voice, unambiguous; the engineering intact                                                   |
 | [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown — named subjects, complete sentences, size thresholds, and a lossless-rewrite token check |
+| [diagram-pipeline](plugins/technical-writing/skills/diagram-pipeline/SKILL.md)                                           | Dark diagram sources generated through a palette map; both variants rendered with the repo's own command                          |
 
 ### Verification
 
