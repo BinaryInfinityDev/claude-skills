@@ -38,6 +38,40 @@ plugin carries — skills, agents, hooks, the hooks' injected wording — then u
 Copying files by hand still works everywhere and is documented per section below; it just has no update channel beyond
 `git pull` and re-copy.
 
+## Which one, when
+
+The moment that calls for each skill and rule. Rules load on their own once installed; this column says when each one
+does its work.
+
+| The moment                                                 | Reach for                                            |
+| ---------------------------------------------------------- | ---------------------------------------------------- |
+| Starting a focused unit of work                            | `start-session`                                      |
+| Wrapping up a session branch                               | `end-session` (`merge_mode: pr` where PRs merge)     |
+| Old branches pile up on the remote                         | `stale-branch-sweep`                                 |
+| Raw data arrives that the project should keep              | `ingest-artifact`                                    |
+| A design choice is made                                    | `record-decision`                                    |
+| A question waits on something before it can be decided     | `record-decision` — open-decision register           |
+| An incident needs explaining                               | `record-decision` — process investigation            |
+| Research is ready for review but is not yet a decision     | `write-proposal`                                     |
+| A task changes status                                      | `update-tasks`                                       |
+| The work waits on something from someone else              | `open-tasks`                                         |
+| Asking what is open across several repositories            | `gather-todos`                                       |
+| Asking whether the change is green                         | `verify-bar`; the verdict-lines rule                 |
+| Adding or changing a diagram                               | `diagram-pipeline`; the text-canonical-diagrams rule |
+| Writing technical reference prose                          | `technical-reference-prose`                          |
+| Writing for readers who need unambiguous English           | `write-in-simplified-technical-english`              |
+| Stepping away while a session runs                         | `attention-notify`                                   |
+| Asking how much of the usage window is left                | `usage-window`                                       |
+| Recording time spent                                       | `session-timelog`, then `time-report`                |
+| About to merge anything                                    | the owner-merges rule                                |
+| Changing a device, sync folder, or other store outside git | the sync-safety rule                                 |
+| Writing a git hook or its selftest                         | the hook-hygiene rule                                |
+| Committing a generated file                                | the generated-artifact-drift rule                    |
+| Shipping a change that makes a document stale              | the docs-in-sync rule                                |
+
+After a compaction, load a long-procedure skill again before its next step: the summary keeps the goal, not the
+procedure. The long-procedure skills say so in their first line.
+
 ## Skills
 
 ### Git Workflow
