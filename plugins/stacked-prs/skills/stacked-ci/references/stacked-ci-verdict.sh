@@ -25,9 +25,12 @@ tree=$(g tree)
 
 fail=0
 record() { # record <suite> <description>
+  # A fork PR's token is read-only: the suite still counts, it just leaves no
+  # ledger entry, so the next run on that tree tests for real.
   gh api -X POST "repos/$REPO/statuses/$head" -f state=success \
     -f context="$STATUS_PREFIX$1" -f target_url="$run_url" \
-    -f description="${2:0:140}" >/dev/null
+    -f description="${2:0:140}" >/dev/null 2>&1 ||
+    echo "::warning::[$1] passed but could not be recorded (read-only token?); it will not be reused"
 }
 for spec in $SUITES; do
   suite=${spec%%=*}

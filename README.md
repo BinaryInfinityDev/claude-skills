@@ -18,7 +18,7 @@ instead of copy-and-forget.
 | `project-management` | [1.1.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`                                                            |
 | `time-tracking`      | [1.0.4](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                |
 | `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                            |
-| `stacked-prs`        | [1.0.0](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`                                                                     |
+| `stacked-prs`        | [1.0.1](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`                                                                     |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not

@@ -10,6 +10,7 @@ on:
     branches: ["**"] # every PR in a stack, whatever its direct base
   push:
     branches: [main]
+  merge_group: # a merge queue's group commit needs `verdict` too; it always runs
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
