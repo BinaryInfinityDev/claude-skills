@@ -53,6 +53,12 @@ does not install them into its own `.claude/`.
 - Each SKILL.md uses YAML frontmatter with `name` and `description` fields.
 - Skills read per-project config from `.claude/*.yaml` files — they never hard-code paths or project-specific details.
 - Trigger phrases are documented at the bottom of each SKILL.md.
+- Examples are **invented**. A skill, rule, or agent generalized from a real project carries no hostname, domain, path,
+  person, or product name from it — use reserved names (`example.com`, `host-a`) instead. This catalog is public and
+  most of what it is distilled from is not; an example copied from the source project publishes it.
+- A shipped check **reads declarations, never restates them**. A check that verifies an install is complete reads the
+  plugin's own manifest and `hooks.json` and requires what they declare; it does not carry its own list of files or a
+  count. A restated list passes while the thing it restates has moved on.
 - A rule file carries **no** `name`/`description` frontmatter — it is installed verbatim, so anything in it costs
   context in every session. Catalog metadata lives in the README table instead. The one frontmatter key a rule may use
   is `paths:`, which scopes it to matching files.
@@ -139,6 +145,7 @@ its own directory. Edit the canonical copy, then re-copy into the plugin.
 | [time-report](plugins/time-tracking/skills/time-report/SKILL.md)                                                         | Build a time report + timesheet from timelines, commits, and PRs/issues                      |
 | [model-tier-policy](plugins/model-tier-policy/skills/model-tier-policy/SKILL.md)                                         | An Opus 5 orchestrator coordinates; Fable 5 plans; Opus 5 / Sonnet 5 execute — hook-enforced |
 | [write-in-simplified-technical-english](plugins/technical-writing/skills/write-in-simplified-technical-english/SKILL.md) | ASD-STE100 Simplified Technical English responses — unambiguous language, engineering intact |
+| [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown, with a lossless-rewrite token check                 |
 
 ## Installing a skill
 

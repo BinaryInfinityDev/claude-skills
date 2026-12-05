@@ -168,4 +168,4 @@ Trigger phrases for direct invocation:
 
 - "finalize the session indexes"
 - "update the sidebar and activity index for session NN"
-- "/session-finalize"
+- "/arda-end-session"

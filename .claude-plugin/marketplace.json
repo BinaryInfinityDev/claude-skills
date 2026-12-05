@@ -28,7 +28,7 @@
     {
       "name": "technical-writing",
       "source": "./plugins/technical-writing",
-      "description": "ASD-STE100 Simplified Technical English — responses and documentation in short, unambiguous, active-voice language"
+      "description": "ASD-STE100 Simplified Technical English, and a technical-reference prose standard with a lossless-rewrite token check"
     }
   ]
 }

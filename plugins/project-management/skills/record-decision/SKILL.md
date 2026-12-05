@@ -111,11 +111,39 @@ If `index_file` is set, add an entry. The entry format is controlled by `index_f
 → [Full context]({relative_path_to_entry}#{anchor})
 ```
 
+A custom `index_format` may use these placeholders:
+
+| Placeholder                | Value                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| `{prefix}`, `{number}`     | The numbering prefix and the zero-padded number                                    |
+| `{title}`, `{date}`        | The decision's title and its date (YYYY-MM-DD)                                     |
+| `{summary}`                | A one-sentence summary of the decision, written at record time                     |
+| `{topic_file}`             | The filename the entry was written to (`topics[chosen_topic]`; `topic-split` only) |
+| `{relative_path_to_entry}` | Path from the index file's directory to the file holding the entry                 |
+| `{anchor}`                 | The entry's heading anchor, per `anchor_style`                                     |
+
+**Link base.** Every link in the index is relative to the directory that holds `index_file`, not to the repo root and
+not to `decisions_dir`. When the index and the entries live in different directories, compute the path between them; do
+not reuse the bare filename.
+
 **Placement:** find the correct section in the index. For `topic-split`, the index is organized by topic with section
 headers — insert under the matching topic section. New entries go at the END of their section (chronological within a
 topic).
 
-### 5. Report
+### 5. Mark superseded decisions
+
+If the new decision replaces an earlier one — the user says so, or the draft reverses a recorded decision — record the
+relationship in both directions:
+
+- In the new entry, add a line under the heading: `**Supersedes:** {prefix}{old_number}` (list several if needed).
+- In the old entry, add a line under its heading: `**Superseded by:** {prefix}{new_number} _({date})_`. This is the one
+  edit made to an existing decision. Leave the rest of its text as written — the record of what was decided then is the
+  point.
+- In the index, append `— superseded by {prefix}{new_number}` to the old entry's title line.
+
+If the draft appears to contradict an earlier decision and the user has not said it supersedes it, ask before writing.
+
+### 6. Report
 
 Show:
 
@@ -123,6 +151,7 @@ Show:
 - File written (with path)
 - Index entry added (if applicable)
 - The anchor that other pages can reference: `{index_file}#{anchor}`
+- Any decision marked superseded
 
 ---
 

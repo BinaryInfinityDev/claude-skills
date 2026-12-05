@@ -1,7 +1,7 @@
 ---
 name: ingest-artifact
 description:
-  Ingest raw lab data (zone files, configs, exports) into the project's artifact store — write the file, update the
+  Ingest raw data (configs, exports, command output) into the project's artifact store — write the file, update the
   catalog index. Use when the user provides raw data to archive, or invokes /ingest-artifact.
 model: haiku
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/project-management/skills/ingest-artifact/SKILL.md
@@ -28,9 +28,22 @@ Read `.claude/artifacts.yaml` at the repo root. If absent, use defaults.
 | `raw_dir`         | `null`                                    | Directory for raw static files (served verbatim). If null, only wrapper mode is used |
 | `wrapper_dir`     | `./artifacts/`                            | Directory for `.md` wrapper pages                                                    |
 | `catalog_file`    | `{wrapper_dir}/index.md`                  | Path to the catalog/index file                                                       |
-| `subdirectories`  | `{}`                                      | Map of category name → subdirectory + description                                    |
+| `subdirectories`  | `{}`                                      | Map of category name → `{description: ...}`; the key is the subdirectory name        |
 | `naming`          | `lowercase-hyphenated`                    | Filename convention                                                                  |
 | `catalog_columns` | `[Artifact, Type, Source, Last Exported]` | Column headings for the catalog table                                                |
+| `sidebar_file`    | `null`                                    | Navigation file to add an entry to (step 5). If null, no sidebar entry is written    |
+| `sidebar_section` | `null`                                    | The section of `sidebar_file` the entry goes under. Required when `sidebar_file` set |
+| `ground_truth`    | `true`                                    | Whether an artifact outranks authored prose when the two disagree (fact-check step)  |
+
+A `subdirectories` entry:
+
+```yaml
+subdirectories:
+  dns:
+    description: Zone files and resolver exports
+  network:
+    description: Switch and router configuration
+```
 
 ### Storage modes
 
@@ -51,7 +64,7 @@ Sources:
 
 - **Pasted in conversation** — user pastes raw content directly
 - **Local file path** — user points to a file on disk (e.g., "ingest `/tmp/zone-export.txt`")
-- **Command output** — user says "run `cat /etc/pihole/...` and ingest the result" (only if the user instructs the
+- **Command output** — user says "run `cat /etc/app/app.conf` and ingest the result" (only if the user instructs the
   command)
 
 Read the content. Detect or ask:
@@ -60,8 +73,8 @@ Read the content. Detect or ask:
 | ------------ | ------------------------------------------------------------------------------------------------- |
 | **Syntax**   | Auto-detect from content or extension: `zone`, `json`, `yaml`, `ini`, `toml`, `xml`, `sh`, `conf` |
 | **Category** | Ask the user to pick from `subdirectories` keys, or infer from content type                       |
-| **Name**     | Derive from the content (e.g., zone `$ORIGIN` → `arda.kovalchick.me.zone`) or ask                 |
-| **Source**   | Ask: what host/system/tool produced this?                                                         |
+| **Name**     | Derive from the content (e.g., a zone's `$ORIGIN` → `example.com.zone`) or ask                    |
+| **Source**   | Ask: what host/system/tool produced this? If a script generated it, record the script's path too  |
 | **Date**     | Today, unless the user specifies otherwise or the content contains a generation timestamp         |
 
 ### 2. Choose storage mode
@@ -153,13 +166,16 @@ In both cases, do NOT create a duplicate catalog entry — update the existing r
 
 ## Fact-checking hook
 
-After ingesting, scan for inconsistencies between the new artifact and existing documentation:
+After ingesting, scan for inconsistencies between the new artifact and existing documentation. Compare the identifiers
+the artifact carries — hostnames, addresses, service names, ports, paths, version numbers — against the pages that
+document the same system.
 
-- If the artifact is a DNS zone: compare IPs and hostnames against what's documented in the lab reference pages.
-- If the artifact is a config: compare service names, ports, paths against the relevant service pages.
+An artifact is what a system actually said; prose is what someone wrote about it. With `ground_truth: true` (the
+default), report each discrepancy as the documentation being out of date. With `ground_truth: false`, report it as a
+difference and take no side — use this for a store that also holds drafts or proposed configuration.
 
-If discrepancies are found, report them to the user. Do not auto-edit the documentation — flag as potential tasks for
-review.
+Either way, do not auto-edit the documentation. Report the discrepancies to the user and flag each as a potential task
+for review.
 
 ---
 
