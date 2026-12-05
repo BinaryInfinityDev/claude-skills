@@ -1,0 +1,8 @@
+{
+  "name": "stacked-prs",
+  "version": "1.0.1",
+  "description": "GitHub stacked pull requests on semi-linear history: one-at-a-time merge commits, server-side restacking, and CI that never reruns a suite on an identical tree",
+  "author": {
+    "name": "BinaryInfinityDev"
+  }
+}

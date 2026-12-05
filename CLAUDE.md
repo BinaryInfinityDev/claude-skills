@@ -146,6 +146,8 @@ its own directory. Edit the canonical copy, then re-copy into the plugin.
 | [model-tier-policy](plugins/model-tier-policy/skills/model-tier-policy/SKILL.md)                                         | An Opus 5 orchestrator coordinates; Fable 5 plans; Opus 5 / Sonnet 5 execute — hook-enforced |
 | [write-in-simplified-technical-english](plugins/technical-writing/skills/write-in-simplified-technical-english/SKILL.md) | ASD-STE100 Simplified Technical English responses — unambiguous language, engineering intact |
 | [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown, with a lossless-rewrite token check                 |
+| [stacked-prs](plugins/stacked-prs/skills/stacked-prs/SKILL.md)                                                           | Build, restack, and merge a GitHub PR stack — one merge commit per PR, bottom first          |
+| [stacked-ci](plugins/stacked-prs/skills/stacked-ci/SKILL.md)                                                             | Actions CI that skips a suite when an identical tree already passed it                       |
 
 ## Installing a skill
 
