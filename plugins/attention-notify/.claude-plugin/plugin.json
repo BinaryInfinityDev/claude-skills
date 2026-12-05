@@ -1,0 +1,8 @@
+{
+  "name": "attention-notify",
+  "version": "1.0.0",
+  "description": "Notification and Stop hooks that tell the owner a session is blocked, idle, or finished — desktop, ntfy, webhook, or command",
+  "author": {
+    "name": "BinaryInfinityDev"
+  }
+}

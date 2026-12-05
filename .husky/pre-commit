@@ -5,7 +5,7 @@ npx lint-staged
 # and a sandbox `git init` or `git commit` would otherwise land in this clone (see the hook-hygiene rule).
 run_gate() {
   env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE -u GIT_COMMON_DIR -u GIT_OBJECT_DIRECTORY \
-    -u GIT_ALTERNATE_OBJECT_DIRECTORIES -u GIT_PREFIX -u GIT_QUARANTINE_PATH bash "$@"
+    -u GIT_ALTERNATE_OBJECT_DIRECTORIES -u GIT_PREFIX -u GIT_QUARANTINE_PATH "$@"
 }
 
 ./scripts/check-plugin-versions.sh
@@ -19,4 +19,10 @@ if git diff --cached --name-only -- plugins/verification | grep -q .; then
 fi
 if git diff --cached --name-only -- plugins/technical-writing/skills/diagram-pipeline | grep -q .; then
   run_gate ./plugins/technical-writing/skills/diagram-pipeline/references/diagrams-selftest.sh
+fi
+if git diff --cached --name-only -- plugins/attention-notify | grep -q .; then
+  run_gate python3 ./plugins/attention-notify/skills/attention-notify/references/attention-notify-selftest.py
+fi
+if git diff --cached --name-only -- plugins/usage-window | grep -q .; then
+  run_gate python3 ./plugins/usage-window/skills/usage-window/references/usage-window-selftest.py
 fi

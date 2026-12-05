@@ -2,7 +2,7 @@
   "name": "claude-skills",
   "owner": { "name": "BinaryInfinityDev" },
   "metadata": {
-    "description": "Reusable Claude Code plugins: model-tier budget enforcement with a pinned-model agent team, git session workflow, project management, and time tracking"
+    "description": "Reusable Claude Code plugins: git session workflow, project management, time tracking, technical writing, verification, attention notifications, and usage estimates"
   },
   "plugins": [
     {
@@ -34,6 +34,16 @@
       "name": "verification",
       "source": "./plugins/verification",
       "description": "A verification wrapper whose log always ends in one verdict line, with a per-clone lock and a selftest"
+    },
+    {
+      "name": "attention-notify",
+      "source": "./plugins/attention-notify",
+      "description": "Notify the owner when a session is blocked on a prompt, idle, or finished — desktop, ntfy, webhook, or command"
+    },
+    {
+      "name": "usage-window",
+      "source": "./plugins/usage-window",
+      "description": "A rolling-window token usage estimate from local transcripts, always labelled an estimate"
     }
   ]
 }

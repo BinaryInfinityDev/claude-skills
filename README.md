@@ -19,6 +19,8 @@ instead of copy-and-forget.
 | `time-tracking`      | [1.0.5](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                     |
 | `technical-writing`  | [1.2.0](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`, `diagram-pipeline`             |
 | `verification`       | [1.0.0](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
+| `attention-notify`   | [1.0.0](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                             |
+| `usage-window`       | [1.0.0](plugins/usage-window/CHANGELOG.md)       | `usage-window`                                                                                       |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not
@@ -122,6 +124,13 @@ a coordinator at a seven-line receipt, filing the rest.
 | Skill                                                         | Description                                                                                                    |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | [verify-bar](plugins/verification/skills/verify-bar/SKILL.md) | A wrapper whose log always ends in one verdict line — lock before truncate, fresh-only test counts, a selftest |
+
+### Attention and Usage
+
+| Skill                                                                         | Description                                                                            |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [attention-notify](plugins/attention-notify/skills/attention-notify/SKILL.md) | Configure the hooks that notify the owner when a session is blocked, idle, or finished |
+| [usage-window](plugins/usage-window/skills/usage-window/SKILL.md)             | A rolling-window token usage estimate from local transcripts, against a configured cap |
 
 ## Agents
 

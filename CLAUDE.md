@@ -156,6 +156,8 @@ its own directory. Edit the canonical copy, then re-copy into the plugin.
 | [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown, with a lossless-rewrite token check                             |
 | [diagram-pipeline](plugins/technical-writing/skills/diagram-pipeline/SKILL.md)                                           | Dark diagram sources generated through a palette map; both variants rendered with the repo's own command |
 | [verify-bar](plugins/verification/skills/verify-bar/SKILL.md)                                                            | A verification wrapper whose log always ends in one verdict line, with its selftest                      |
+| [attention-notify](plugins/attention-notify/skills/attention-notify/SKILL.md)                                            | Notify the owner when a session is blocked, idle, or finished                                            |
+| [usage-window](plugins/usage-window/skills/usage-window/SKILL.md)                                                        | A rolling-window token usage estimate from local transcripts                                             |
 
 ## Installing a skill
 
