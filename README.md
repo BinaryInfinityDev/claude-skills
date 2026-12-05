@@ -14,7 +14,7 @@ instead of copy-and-forget.
 | Plugin               | Version                                          | Contents                                                                               |
 | -------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | `model-tier-policy`  | [1.10.0](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks |
-| `git-workflow`       | [1.0.2](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`                                                         |
+| `git-workflow`       | [1.1.0](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                   |
 | `project-management` | [1.1.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`                                                   |
 | `time-tracking`      | [1.0.4](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                       |
 | `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                   |
@@ -39,11 +39,12 @@ Copying files by hand still works everywhere and is documented per section below
 
 ### Git Workflow
 
-| Skill                                                               | Description                                               |
-| ------------------------------------------------------------------- | --------------------------------------------------------- |
-| [start-session](plugins/git-workflow/skills/start-session/SKILL.md) | Start or resume a git session branch                      |
-| [end-session](plugins/git-workflow/skills/end-session/SKILL.md)     | Finalize a session branch — summary, finalize hook, merge |
-| [arda-end-session](skills/arda-end-session/SKILL.md)                | Project-specific session finalization for Arda Net        |
+| Skill                                                                         | Description                                                               |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [start-session](plugins/git-workflow/skills/start-session/SKILL.md)           | Start or resume a git session branch                                      |
+| [end-session](plugins/git-workflow/skills/end-session/SKILL.md)               | Finalize a session branch — summary, finalize hook, merge                 |
+| [stale-branch-sweep](plugins/git-workflow/skills/stale-branch-sweep/SKILL.md) | Prove which remote branches are merged, then delete only an approved list |
+| [arda-end-session](skills/arda-end-session/SKILL.md)                          | Project-specific session finalization for Arda Net                        |
 
 ### Project Management
 

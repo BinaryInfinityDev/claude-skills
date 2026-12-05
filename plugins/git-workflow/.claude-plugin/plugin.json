@@ -1,7 +1,7 @@
 {
   "name": "git-workflow",
-  "version": "1.0.2",
-  "description": "Start or resume a git session branch, and finalize it \u2014 summary, finalize hook, merge",
+  "version": "1.1.0",
+  "description": "Start or resume a git session branch, finalize it — summary, finalize hook, local merge or pull request — and sweep merged branches",
   "author": {
     "name": "BinaryInfinityDev"
   }
