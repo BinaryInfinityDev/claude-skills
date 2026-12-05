@@ -46,6 +46,9 @@ This is not the same as **linear** history (rebase and fast-forward, no merge co
 - **Merge commit only.** Do not squash-merge and do not rebase-and-merge; both discard the PR as a unit of history.
 - The branch must be up to date with the base branch at merge time. If it is not, rebase and push again first.
 - Delete the branch after merge.
+- **Stacked PRs merge one at a time, bottom first.** Merge only the lowest unmerged PR of a stack, alone; GitHub then
+  rebases the rest onto its merge commit. Merging a higher PR drags every unmerged PR below it into a single merge
+  commit, which loses the one-merge-commit-per-PR spine.
 
 ## After a merge
 

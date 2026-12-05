@@ -158,6 +158,8 @@ its own directory. Edit the canonical copy, then re-copy into the plugin.
 | [verify-bar](plugins/verification/skills/verify-bar/SKILL.md)                                                            | A verification wrapper whose log always ends in one verdict line, with its selftest                      |
 | [attention-notify](plugins/attention-notify/skills/attention-notify/SKILL.md)                                            | Notify the owner when a session is blocked, idle, or finished                                            |
 | [usage-window](plugins/usage-window/skills/usage-window/SKILL.md)                                                        | A rolling-window token usage estimate from local transcripts                                             |
+| [stacked-prs](plugins/stacked-prs/skills/stacked-prs/SKILL.md)                                                           | Build, restack, and merge a GitHub PR stack — one merge commit per PR, bottom first                      |
+| [stacked-ci](plugins/stacked-prs/skills/stacked-ci/SKILL.md)                                                             | Actions CI that skips a suite when an identical tree already passed it                                   |
 
 ## Installing a skill
 

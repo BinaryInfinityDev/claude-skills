@@ -1,8 +1,10 @@
 {
   "name": "claude-skills",
-  "owner": { "name": "BinaryInfinityDev" },
+  "owner": {
+    "name": "BinaryInfinityDev"
+  },
   "metadata": {
-    "description": "Reusable Claude Code plugins: git session workflow, project management, time tracking, technical writing, verification, attention notifications, and usage estimates"
+    "description": "Reusable Claude Code plugins: git session workflow, stacked pull requests, project management, time tracking, technical writing, verification, attention notifications, and usage estimates"
   },
   "plugins": [
     {
@@ -44,6 +46,11 @@
       "name": "usage-window",
       "source": "./plugins/usage-window",
       "description": "A rolling-window token usage estimate from local transcripts, always labelled an estimate"
+    },
+    {
+      "name": "stacked-prs",
+      "source": "./plugins/stacked-prs",
+      "description": "GitHub stacked pull requests on semi-linear history: one-at-a-time merge commits, server-side restacking, and CI that skips suites on identical trees"
     }
   ]
 }
