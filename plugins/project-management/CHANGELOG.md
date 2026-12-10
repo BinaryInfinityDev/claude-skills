@@ -7,6 +7,12 @@ yet done.
 
 - None tracked.
 
+## 1.3.0 — 2026-12-10 — [#65](https://github.com/BinaryInfinityDev/claude-skills/pull/65)
+
+- **Added:** `groom-issue` — set an issue's type and labels from the repository's own lists, restate it as goal, scope,
+  and acceptance criteria, and move its status (#55). The description is rewritten only while the issue has no comments;
+  after that the groomed text is a new comment. Grooming never sets a closing status.
+
 ## 1.2.1 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
 
 - **Changed:** the Trigger phrases section is removed from each skill body, and any phrase or caution it alone carried
