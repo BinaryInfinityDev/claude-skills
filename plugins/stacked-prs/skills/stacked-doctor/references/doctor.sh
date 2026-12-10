@@ -28,6 +28,7 @@
 #
 # Environment:
 #   VERDICT_CHECK  required check name (default `verdict`)
+#   BASE_BRANCH    the trunk stacks land on (default: the default branch)
 set -uo pipefail
 
 usage() { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
@@ -80,7 +81,8 @@ if ! info=$(gh api "repos/$repo" 2>/dev/null); then
   NOCHECK "repository $repo could not be read (name, token, or network)"
   verdict
 fi
-default=$(jq -r .default_branch <<<"$info")
+repo_default=$(jq -r .default_branch <<<"$info")
+default=${BASE_BRANCH:-$repo_default}
 q() { jq -r "$1" <<<"$info"; }
 
 # ---- merge settings ------------------------------------------------------
@@ -113,8 +115,11 @@ if rules=$(gh api "repos/$repo/rules/branches/$default" 2>/dev/null); then
   queue_method=$(r '[.[] | select(.type == "merge_queue") | .parameters.merge_method] | first // empty')
 
   make_ruleset() {
-    jq --arg c "$VERDICT_CHECK" \
-      '(.rules[] | select(.type == "required_status_checks") | .parameters.required_status_checks) = [{context: $c}]' \
+    local target="~DEFAULT_BRANCH"
+    [[ $default == "$repo_default" ]] || target="refs/heads/$default"
+    jq --arg c "$VERDICT_CHECK" --arg t "$target" --arg n "stacked-semi-linear${BASE_BRANCH:+-$default}" \
+      '(.rules[] | select(.type == "required_status_checks") | .parameters.required_status_checks) = [{context: $c}]
+       | .conditions.ref_name.include = [$t] | .name = $n' \
       "$here/ruleset.json" | gh api -X POST "repos/$repo/rulesets" --input -
   }
   if [[ $has_check == true && $strict == true && $only_merge == true ]]; then

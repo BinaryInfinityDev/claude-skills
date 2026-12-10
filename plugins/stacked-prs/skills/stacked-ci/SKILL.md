@@ -87,6 +87,47 @@ Each suite carries a policy in `SUITES`:
 A middle PR that becomes the lowest unmerged has no `edges` ledger entry for its tree, so that suite runs then — once —
 and its `every` suites are reused.
 
+### Position gating in plain workflow expressions
+
+The gate exists because reuse needs a lookup. A job that only needs to know **where** it is in the stack can test the
+event directly, with no script — these are the expressions from GitHub's own guide. The `stack` object exists only when
+the PR is in a stack, so test for it first.
+
+```yaml
+# only in a stack
+if: github.event.pull_request.stack != null
+
+# only on the lowest unmerged PR — the one that merges next
+if: >-
+  github.event.pull_request.stack != null &&
+  github.event.pull_request.stack.base.ref == github.event.pull_request.base.ref
+
+# only on the top PR — the one that holds every change
+if: >-
+  github.event.pull_request.stack != null &&
+  github.event.pull_request.stack.position == github.event.pull_request.stack.size
+
+# only for stacks that land on a release branch
+if: >-
+  github.event.pull_request.stack != null &&
+  startsWith(github.event.pull_request.stack.base.ref, 'release/')
+```
+
+`stack.position == 1` selects the original bottom PR, and any other number selects that layer — but positions do not
+renumber as PRs merge, so use the `base.ref` test for "merges next".
+
+A job gated this way and not listed in `SUITES` is outside the verdict: it is neither reused nor required. That suits an
+optional job, such as a preview deploy on the top PR. A suite that must pass before merge belongs in `SUITES` with a
+policy instead — do not add a position condition to a suite job, because the verdict fails a wanted suite that did not
+run. The gate also exposes `role`, `position`, `size`, and `stack_base` as job outputs for jobs that run after it.
+
+### Stacks on another trunk
+
+A stack can land on any branch, not only the default one. The gate reads the trunk from the event, so it needs no
+change; `stack_base` reports it (for an unstacked PR, the PR's base; for a push, the branch). List every trunk under
+`on.push.branches` in the workflow so its merge commits are recorded too, and put the required-check ruleset on each
+(the `stacked-doctor` skill takes `BASE_BRANCH`).
+
 ### Non-linear branches
 
 With `DEFER_NONLINEAR=true` (the default), when the head does not contain its base head or the stack base head, the gate

@@ -47,18 +47,23 @@ passed() { # passed <sha> <suite> -> 0 when the ledger status is success
 }
 
 candidates=()
+# The trunk this run is about: the stack's base, an unstacked PR's base, or
+# the branch pushed to. Jobs can gate on it (e.g. release branches only).
+stack_base=${GITHUB_REF_NAME:-}
 role=unstacked
 linear=true
 case $GITHUB_EVENT_NAME in
   pull_request | pull_request_target)
     head=$(jq -r .pull_request.head.sha "$EV")
     base_ref=$(jq -r .pull_request.base.ref "$EV")
+    stack_base=$base_ref
     base_sha=$(jq -r .pull_request.base.sha "$EV")
     if [[ $(jq -r '.pull_request.stack // empty | .number' "$EV") != "" ]]; then
       position=$(jq -r .pull_request.stack.position "$EV")
       size=$(jq -r .pull_request.stack.size "$EV")
       stack_ref=$(jq -r .pull_request.stack.base.ref "$EV")
       stack_sha=$(jq -r .pull_request.stack.base.sha "$EV")
+      stack_base=$stack_ref
       if [[ $base_ref == "$stack_ref" ]]; then role=lowest-unmerged
       elif [[ $position == "$size" ]]; then role=top
       else role=middle; fi
@@ -89,6 +94,7 @@ echo "head $head tree $tree role $role linear $linear"
 out head "$head"
 out tree "$tree"
 out role "$role"
+out stack_base "$stack_base"
 out linear "$linear"
 
 match=""

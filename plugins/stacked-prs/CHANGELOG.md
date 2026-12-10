@@ -9,6 +9,14 @@ yet done.
   earlier head of the PR) would also reuse across a run cancelled by a quick second push.
 - `merge-stack.sh` polls; a version driven by `pull_request` and `check_run` events would need no waiting process.
 
+## 1.2.0 — 2026-12-10 — [#50](https://github.com/BinaryInfinityDev/claude-skills/pull/50)
+
+- **Added:** `stacked-ci` documents the plain `if:` position expressions from GitHub's CI guide for jobs that need
+  position gating without reuse, and stacks that land on a trunk other than the default branch. The gate reports
+  `stack_base`, and the workflow exposes it with `position` and `size` as job outputs.
+- **Added:** `stacked-doctor` takes `BASE_BRANCH` to check, and create the ruleset for, another trunk.
+- **Changed:** the workflow template uses `actions/checkout@v6`.
+
 ## 1.1.0 — 2026-12-10 — [#50](https://github.com/BinaryInfinityDev/claude-skills/pull/50)
 
 - **Added:** `stacked-doctor` — `references/doctor.sh` checks a repository's merge settings, ruleset, stacked-ci files,

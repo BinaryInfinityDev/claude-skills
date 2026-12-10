@@ -47,7 +47,9 @@ When a file check fails, copy the files from the `stacked-ci` skill's `reference
 skill's Files table), and open a pull request. The script compares the two scripts byte for byte and the workflow only
 for calling both scripts, because the workflow carries the repository's own suites.
 
-The required check is named `verdict`; set `VERDICT_CHECK` when the workflow's verdict job has another name.
+The required check is named `verdict`; set `VERDICT_CHECK` when the workflow's verdict job has another name. The checks
+read the repository's default branch; set `BASE_BRANCH` to check another trunk, such as a release branch, and `--fix`
+then creates the ruleset for that branch.
 
 ---
 
