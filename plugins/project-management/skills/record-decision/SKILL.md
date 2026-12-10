@@ -4,7 +4,8 @@ description:
   Record an architecture/design decision with auto-incrementing numbering, structured sections, and index update; keep a
   register of open decisions and a settled table; write process investigations. Use when the user makes or discusses a
   decision worth recording, raises a question that waits on something, writes up an incident, or invokes
-  /record-decision.
+  /record-decision. Phrases include "record this decision", "add this as an open question", "this is settled now",
+  "write up what happened". Never write a record unprompted — suggest it.
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/project-management/skills/record-decision/SKILL.md
 ---
 
@@ -276,18 +277,3 @@ Show the synthesized entry to the user before writing. They may want to adjust w
   frontmatter (read sibling files for format).
 - **Index section not found** — if the index file doesn't have a section header matching the topic, report and ask where
   to insert.
-
----
-
-## Trigger phrases
-
-Invoke this skill when:
-
-- User says "record this decision", "let's document this as a decision", "add this to the decision log"
-- User says "/record-decision"
-- User says "add this as an open question", "what are we still waiting on", or "this is settled now"
-- User says "write up what happened", "record an investigation", or "why does this rule exist" about an incident
-- A clear architectural choice has been made in conversation and should be preserved
-
-Do not invoke unprompted — decisions are intentional records, not meeting notes. If you think something should be
-recorded, suggest it; don't just write it.

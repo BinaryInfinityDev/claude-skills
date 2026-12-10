@@ -3,7 +3,8 @@ name: gather-todos
 description:
   Collect the open items from the top-level TODO.md of every repository in a configured set into one read-only digest,
   grouped by repository and heading, and report which repositories are new, gone, or changed since the last run. Use
-  when the user says "gather my todos", "what's open across my repos", or invokes /gather-todos.
+  when the user says "gather my todos", "what's open across my repos", "refresh the todo digest", or invokes
+  /gather-todos.
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/project-management/skills/gather-todos/SKILL.md
 ---
 
@@ -104,9 +105,3 @@ run.
 ### 6. Report
 
 The counts of open items per repository, and the new, gone, and changed lists.
-
-## Trigger phrases
-
-- "gather my todos" / "what's open across my repos"
-- "refresh the todo digest"
-- "/gather-todos"

@@ -2,7 +2,8 @@
 name: ingest-artifact
 description:
   Ingest raw data (configs, exports, command output) into the project's artifact store — write the file, update the
-  catalog index. Use when the user provides raw data to archive, or invokes /ingest-artifact.
+  catalog index. Use when the user provides raw data to archive, or invokes /ingest-artifact. Phrases include "ingest
+  this", "add this to artifacts", "archive this export". Not for authored documentation — artifacts are raw data.
 model: haiku
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/project-management/skills/ingest-artifact/SKILL.md
 ---
@@ -86,14 +87,8 @@ Read the content. Detect or ask:
 
 ### 2. Choose storage mode
 
-Recommend based on source:
-
-- Has a generator script / will be re-exported regularly → **raw file** (overwrite-in-place)
-- Hand-curated / one-off / needs a rendered URL for cross-linking → **markdown wrapper**
-
-If `raw_dir` is not configured, only wrapper mode is available.
-
-Ask the user to confirm the choice.
+Recommend a mode by the criteria under Storage modes and ask the user to confirm. If `raw_dir` is not configured, only
+wrapper mode is available.
 
 ### 3. Write the artifact
 
@@ -195,16 +190,3 @@ for review.
 - **Missing subdirectory** — create it. No special setup needed beyond the directory.
 - **Content with triple-backtick fences** — use a longer fence (``````) or tildes (`~~~`) for the outer wrapper to avoid
   conflicts.
-
----
-
-## Trigger phrases
-
-Invoke this skill when:
-
-- User says "ingest this", "add this artifact", "archive this export"
-- User pastes raw configuration/zone/export data and says to store it
-- User says "/ingest-artifact"
-- User provides a file and says "add this to artifacts"
-
-Do not invoke for documentation content — artifacts are raw data, not authored prose.

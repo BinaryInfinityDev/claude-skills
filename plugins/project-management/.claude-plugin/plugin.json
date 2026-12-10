@@ -1,6 +1,6 @@
 {
   "name": "project-management",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Ingest artifacts; record decisions, open questions, and investigations; write proposals; track tasks, awaited items, and TODOs across repositories",
   "author": {
     "name": "BinaryInfinityDev"

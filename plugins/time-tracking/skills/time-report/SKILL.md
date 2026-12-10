@@ -84,11 +84,3 @@ After the report PR merges:
 1. Optionally fold the consumed timeline files into a consolidated CSV so nothing is lost, then
 2. reset the tracking branch to its init commit (or delete it) to keep it small. This discards data — **confirm with the
    user first**, and never clear before the report referencing those timelines has actually merged.
-
-## Trigger phrases
-
-- "how much time have I spent", "build the timesheet", "time report", "time metrics", "/time-report"
-- **Sprint review**: run as a sprint-end step so each sprint's record includes its hours; snapshot the report with the
-  sprint docs if the project keeps sprint snapshots.
-- **On a timer**: create a scheduled routine (cron trigger / fresh-session routine) whose prompt is "run /time-report
-  and open a draft PR with the refreshed artifacts".

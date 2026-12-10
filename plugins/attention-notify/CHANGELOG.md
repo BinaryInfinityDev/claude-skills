@@ -8,6 +8,12 @@ yet done.
 - No native Windows desktop channel; a `command` channel covers it.
 - The `desktop` channel is not covered by the selftest, which runs headless.
 
+## 1.0.2 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
+
+- **Changed:** the Trigger phrases section is removed from each skill body, and any phrase or caution it alone carried
+  is folded into the skill's `description` (#53). A body loads only after the skill is chosen, so phrases there could
+  not help choose it.
+
 ## 1.0.1 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 - **Fixed:** `types` override keys match case-insensitively, and the skill's example uses `stop`. The example's `"Stop"`

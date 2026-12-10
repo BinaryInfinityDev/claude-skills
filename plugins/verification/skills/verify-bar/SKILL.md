@@ -75,9 +75,3 @@ Re-run it.
 What it does not do: kill the bar command's own grandchildren on a signal (it signals the command it started), or bound
 the wait — give the caller's wait a ceiling past the slowest recorded run, and treat a missing verdict at the ceiling as
 no result.
-
-## Trigger phrases
-
-- "set up a verify script" / "add a verification bar"
-- "run the bar" / "is it green" / "verify before pushing"
-- "/verify-bar"

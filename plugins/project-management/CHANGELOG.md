@@ -7,6 +7,13 @@ yet done.
 
 - None tracked.
 
+## 1.2.1 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
+
+- **Changed:** the Trigger phrases section is removed from each skill body, and any phrase or caution it alone carried
+  is folded into the skill's `description` (#53). A body loads only after the skill is chosen, so phrases there could
+  not help choose it.
+- **Changed:** `ingest-artifact` step 2 points at Storage modes instead of repeating its criteria (#53).
+
 ## 1.2.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 From the #45 sweep of consuming repositories.

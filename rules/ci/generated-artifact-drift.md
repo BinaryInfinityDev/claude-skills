@@ -13,11 +13,9 @@ git diff --exit-code     # fails, and prints the drift, if any generated file ch
 test -z "$(git status --porcelain --untracked-files=all)"   # fails on a newly generated file nobody committed
 ```
 
-- **Run it locally and in CI**, with the same command. The local run catches drift before a push; the CI run catches the
-  commit made from a machine that skipped it, or through the web interface or the API.
-- **Print the diff on failure.** "Generated files are stale" without the diff sends the reader to reproduce it.
-- **Pin the generator's version.** A guard that regenerates with whatever version is installed fails on every machine
-  whose version differs, and gets disabled.
+- **Run it locally and in CI**, with the same command.
+- **Print the diff on failure**, not only "generated files are stale".
+- **Pin the generator's version**, so the guard does not fail on every machine whose version differs.
 
 ## When the guard fails
 

@@ -1,6 +1,6 @@
 {
   "name": "model-tier-policy",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "description": "Deprecated — superseded by Claude projects and subagent model pinning. An orchestrator session coordinates pinned-model agents, with PreToolUse enforcement and a reminder hook",
   "author": {
     "name": "BinaryInfinityDev"

@@ -80,9 +80,3 @@ type to `off` under `types`.
 
 `references/attention-notify-selftest.py` covers the hook against a local HTTP server. To test a real config, trigger a
 `permission_prompt`: ask for a command that needs approval and wait about six seconds without typing.
-
-## Trigger phrases
-
-- "notify me when Claude needs me" / "set up ntfy notifications"
-- "stop the idle notifications"
-- "/attention-notify"

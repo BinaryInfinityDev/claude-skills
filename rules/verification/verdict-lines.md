@@ -10,8 +10,8 @@ says "fail", and that is read as success.
 - **A pass is a positive statement, read from the run's own final output** — the test runner's summary line, the build
   tool's result line, or the verdict line of the repo's verification script. An empty grep, a zero from a pipeline, and
   "no errors scrolled past" are not verdicts.
-- **No verdict means no result.** A run that ended without its verdict line was killed, timed out, or never started.
-  Re-run it; infer nothing from the partial log. Silence is information, not a verdict.
+- **No verdict means no result.** A run that ended without its verdict line is re-run; infer nothing from the partial
+  log.
 - **Never read exit status through a pipe.** Redirect output to a file and read the command's own status, or set
   `pipefail`. Under `pipefail`, do not test a long list with `printf '%s' "$list" | grep -q …`: `grep -q` exits at the
   first match, the writer is killed by `SIGPIPE` once the list outgrows the pipe buffer, and the pipeline reports
@@ -21,10 +21,8 @@ says "fail", and that is read as success.
 - **A skip is not a pass.** A check that could not run its cases reports that it did not check, in words that cannot be
   mistaken for a pass, and exits non-zero. Keep "cannot run here" and "ran, and cannot certify" apart: they call for
   different responses.
-- **A verdict covers the tree it ran against.** Edits made while the run was in flight are not covered. Commit or stash
-  first, or re-run.
-- **One run at a time per clone.** Two concurrent runs share build outputs and corrupt each other's verdict. A second
-  run is refused — never queued, never raced.
+- **A verdict covers the tree it ran against.** Commit or stash first, or re-run.
+- **One run at a time per clone.** A second run is refused — never queued, never raced.
 - **A wait is bounded and stated.** Wait for the verdict line, not for the process to disappear, and give the wait a
   ceiling comfortably past the slowest recorded run. When the ceiling passes with no verdict, that is a "no result".
 

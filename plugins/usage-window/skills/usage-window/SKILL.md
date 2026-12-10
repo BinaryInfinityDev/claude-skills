@@ -52,9 +52,3 @@ observation — never one this skill supplies.
 - **De-duplicated on `(requestId, message.id)`**, across lines and files: streaming writes a response more than once,
   and a resumed session copies earlier lines into a new file. The line with the largest output count wins.
 - **Frees-at time**: the oldest counted response's timestamp plus the window length — when the estimate next drops.
-
-## Trigger phrases
-
-- "how much of my usage window is left" / "how much have I used"
-- "when does my window free up"
-- "/usage-window"

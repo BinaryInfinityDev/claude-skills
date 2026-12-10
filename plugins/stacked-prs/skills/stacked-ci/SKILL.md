@@ -183,12 +183,3 @@ history the head tree is what merges, and in a stack the merge ref of an upper P
 Stacks are same-repository only, so a stacked PR's token can always write the ledger. An ordinary PR from a fork runs
 with a read-only token: its suites run and count, the verdict warns that it could not record them, and nothing from it
 is ever reused.
-
----
-
-## Trigger phrases
-
-- "set up CI for stacked PRs" / "stacked CI"
-- "stop duplicate CI runs after rebase"
-- "dedupe checks" / "don't rerun tests on the same tree"
-- `/stacked-ci`

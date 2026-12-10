@@ -3,7 +3,7 @@ name: start-session
 description:
   Start or resume a git session branch — detect current state, pull main if needed, and create or continue a
   session/YYYY-MM-DD-NN branch. Use when the user says "start session", "new session", "begin session", or invokes
-  /start-session.
+  /start-session. Also use when the user asks which branch they are on and the answer leads to starting a session.
 model: haiku
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/git-workflow/skills/start-session/SKILL.md
 ---
@@ -133,15 +133,3 @@ Never run `git checkout .`, `git restore .`, `git clean`, or `git reset --hard`.
 - **Session numbering overflow** (> 99 sessions in a day) — unlikely but if it happens, use 3 digits. Don't error.
 - **No git remote** — skip the fetch/pull step; create the branch locally. Note that sync was skipped.
 - **Rebase in progress / merge in progress** — abort. Report the state; ask the user to resolve first.
-
----
-
-## Trigger phrases
-
-Invoke this skill when the user says any of:
-
-- "start session" / "start a session" / "new session"
-- "begin session" / "begin a new session"
-- "/start-session"
-
-Also invoke if the user asks "what branch am I on?" or "am I on a session branch?" and the answer leads to starting one.

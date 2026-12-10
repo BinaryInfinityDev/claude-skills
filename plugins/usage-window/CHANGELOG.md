@@ -11,6 +11,12 @@ yet done.
 - The transcript fields read (`type`, `requestId`, `timestamp`, `message.id`, `message.usage`) are Claude Code's
   undocumented local format. The selftest pins the shape assumed; a format change shows up as zero responses counted.
 
+## 1.0.1 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
+
+- **Changed:** the Trigger phrases section is removed from each skill body, and any phrase or caution it alone carried
+  is folded into the skill's `description` (#53). A body loads only after the skill is chosen, so phrases there could
+  not help choose it.
+
 ## 1.0.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 - **Added:** the plugin (#45). `usage_window.py` sums weighted usage over a rolling window from local transcripts,

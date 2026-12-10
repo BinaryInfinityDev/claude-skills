@@ -3,7 +3,8 @@ name: session-timelog
 description:
   Record this session's own usage as a content-free timestamp timeline and commit it to a dedicated tracking branch
   (never via a PR). Use when the user says "log session time", "record session usage", "track this session", at the end
-  of a working session, or on a timer/routine. Feeds the time-report skill; keeps time data out of feature PRs.
+  of a working session, or on a timer/routine. Feeds the time-report skill; keeps time data out of feature PRs. Use also
+  before purging or abandoning a session whose time should still be counted.
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/time-tracking/skills/session-timelog/SKILL.md
 ---
 
@@ -72,11 +73,3 @@ Verify from its output that each step happened:
   snapshot ends at extraction time; the commit itself and the session's final turns are not captured, and that is
   expected.
 - Different sessions write different filenames, so concurrent sessions never conflict.
-
-## Trigger phrases
-
-- "log session time", "record session usage", "track this session", "/session-timelog"
-- At the natural end of a working session (pairs well with an end-session skill)
-- On a timer: a scheduled routine resumes the session (or the session schedules a self check-in) and invokes this skill,
-  so long-running sessions leave timelines even if they die before wrap-up
-- Before purging or abandoning a session whose time should still be counted

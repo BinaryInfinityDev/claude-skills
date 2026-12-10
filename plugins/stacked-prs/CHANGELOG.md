@@ -9,6 +9,12 @@ yet done.
   earlier head of the PR) would also reuse across a run cancelled by a quick second push.
 - `merge-stack.sh` polls; a version driven by `pull_request` and `check_run` events would need no waiting process.
 
+## 1.2.2 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
+
+- **Changed:** the Trigger phrases section is removed from each skill body, and any phrase or caution it alone carried
+  is folded into the skill's `description` (#53). A body loads only after the skill is chosen, so phrases there could
+  not help choose it.
+
 ## 1.2.1 — 2026-12-10 — [#50](https://github.com/BinaryInfinityDev/claude-skills/pull/50)
 
 - **Fixed:** `merge-stack.sh` re-reads the target every round. When someone else merged or closed the target during a

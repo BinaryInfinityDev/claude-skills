@@ -71,9 +71,3 @@ plus a note.
 
 Asked "what's blocked" or "where are we", answer from the tracker: blocked tasks with their blockers first, then
 in-progress, then counts per phase. Quote the tracker's own words; do not infer a status the tracker does not state.
-
-## Trigger phrases
-
-- "update the tasks" / "mark task 2.3 done" / "task 2.2 is blocked on …"
-- "what's blocked" / "where are we on phase 2"
-- "/update-tasks"

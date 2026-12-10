@@ -8,6 +8,12 @@ yet done.
 - None tracked. `arda-end-session`, the project-specific finalizer that `end-session` generalizes, stays unpackaged
   under the repo's top-level `skills/` as a reference implementation.
 
+## 1.1.2 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
+
+- **Changed:** the Trigger phrases section is removed from each skill body, and any phrase or caution it alone carried
+  is folded into the skill's `description` (#53). A body loads only after the skill is chosen, so phrases there could
+  not help choose it.
+
 ## 1.1.1 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 - **Fixed:** `stale-branch-sweep` counts a branch `squash-merged` only when its PR merged into the default branch and

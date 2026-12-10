@@ -5,9 +5,8 @@ Rules for writing a git hook, the checks it runs, and the selftests that cover t
 ## Git's environment outranks `cd`
 
 Git exports `GIT_DIR`, `GIT_INDEX_FILE`, and related variables to a hook, and they take precedence over the working
-directory. A script launched from a hook that changes into a sandbox and runs `git init`, `git commit`, or `git config`
-there operates on the **real** repository: fixture commits land on the branch being committed, and fixture settings — a
-fake `user.email`, `core.bare=true` — are written into the clone's shared config.
+directory: a script that changes into a sandbox and runs `git init`, `git commit`, or `git config` there operates on the
+**real** repository.
 
 - **A hook launches every child check with git's variables cleared**:
 
@@ -30,14 +29,12 @@ fake `user.email`, `core.bare=true` — are written into the clone's shared conf
 - Read the staged paths once and pass the list to pure predicates — functions over a newline-separated path list that
   touch no git state. The same predicates can then be sourced by CI, which passes a merge-base diff instead, so the hook
   and CI cannot disagree about what counts as a documentation-only change.
-- Read deletions too: `--no-renames` and no `--diff-filter`. A deleted or renamed file is a change to the thing a check
-  guards.
+- Read deletions too: `--no-renames` and no `--diff-filter`.
 - A fast path asks "is every changed path harmless?", never "did I spot a harmful one?" — and an empty or undeterminable
   list answers no. No failure must never answer yes.
 - A missing optional suite warns. A missing classifier or required check fails.
-- Under `pipefail`, test a list with a here-string (`grep -q … <<<"$list"`), not `printf … | grep -q`: `grep -q` exits
-  at the first match and the writer dies of `SIGPIPE` once the list outgrows the pipe buffer, which flips the answer for
-  large commits only.
+- Under `pipefail`, test a list with a here-string (`grep -q … <<<"$list"`), not `printf … | grep -q`, which fails on a
+  match once the list outgrows the pipe buffer.
 
 ## Testing a hook
 
