@@ -4,7 +4,7 @@ description:
   Write up research that is not yet a decision — findings, a proposed design, guardrails, a validation plan, and
   alternatives — under a "proposed, pending review" banner, with an "if accepted" section that turns it into a decision
   and tasks. Use when the user says "write a proposal", "draft an RFC", "propose how we would do X", or invokes
-  /write-proposal.
+  /write-proposal. Use also when the user says "the proposal is accepted" or "reject the proposal".
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/project-management/skills/write-proposal/SKILL.md
 ---
 
@@ -91,9 +91,3 @@ skill is `/project-management:write-proposal`, and its source is the `source:` U
 
 - The banner stays until a decision is recorded. A proposal is never cited as if it were in effect.
 - A proposal names no person as responsible for a task; tasks are assigned when they are created.
-
-## Trigger phrases
-
-- "write a proposal" / "draft an RFC" / "propose how we would …"
-- "the proposal is accepted" / "reject the proposal"
-- "/write-proposal"

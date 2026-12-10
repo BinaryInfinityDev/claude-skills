@@ -13,15 +13,15 @@ instead of copy-and-forget.
 
 | Plugin               | Version                                          | Contents                                                                                             |
 | -------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `model-tier-policy`  | [1.10.0](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks               |
-| `git-workflow`       | [1.1.1](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                                 |
-| `project-management` | [1.2.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`, `write-proposal`, `update-tasks`, `gather-todos`, `open-tasks` |
-| `time-tracking`      | [1.0.5](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                     |
-| `technical-writing`  | [1.2.0](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`, `diagram-pipeline`             |
-| `verification`       | [1.0.1](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
-| `attention-notify`   | [1.0.1](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                             |
-| `usage-window`       | [1.0.0](plugins/usage-window/CHANGELOG.md)       | `usage-window`                                                                                       |
-| `stacked-prs`        | [1.2.1](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`, `stacked-doctor`                                                        |
+| `model-tier-policy`  | [1.10.1](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks               |
+| `git-workflow`       | [1.1.2](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                                 |
+| `project-management` | [1.2.1](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`, `write-proposal`, `update-tasks`, `gather-todos`, `open-tasks` |
+| `time-tracking`      | [1.0.6](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                     |
+| `technical-writing`  | [1.2.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`, `diagram-pipeline`             |
+| `verification`       | [1.0.2](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
+| `attention-notify`   | [1.0.2](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                             |
+| `usage-window`       | [1.0.1](plugins/usage-window/CHANGELOG.md)       | `usage-window`                                                                                       |
+| `stacked-prs`        | [1.2.2](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`, `stacked-doctor`                                                        |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not
@@ -233,10 +233,10 @@ Rules are grouped by category: `rules/{category}/{rule-name}.md`.
 
 ### Git Etiquette
 
-| Rule                                                              | Description                                                                                                            |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| [semi-linear-history](rules/git-etiquette/semi-linear-history.md) | Branch, rebase onto base, merge with a merge commit — plus commit style, draft-versus-ready, and an importable ruleset |
-| [linear-history](rules/git-etiquette/linear-history.md)           | The sibling for repos that squash or rebase only — an importable ruleset and a based-on-tip CI check                   |
+| Rule                                                              | Description                                                                                                                                                    |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [semi-linear-history](rules/git-etiquette/semi-linear-history.md) | Branch, rebase onto base, merge with a merge commit — plus commit style and draft-versus-ready ([enforcing it on GitHub](docs/enforcing-history-on-github.md)) |
+| [linear-history](rules/git-etiquette/linear-history.md)           | The sibling for repos that squash or rebase only ([ruleset and based-on-tip check](docs/enforcing-history-on-github.md))                                       |
 
 ### Build Discipline
 

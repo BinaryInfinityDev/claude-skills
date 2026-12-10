@@ -48,10 +48,3 @@ than remembered. **Unblocks** names the task or decision that waits on it.
   holds only what is still awaited.
 - Only things awaited from someone else. Work the project can do itself belongs in the tracker.
 - No checkboxes: an entry is either present (awaited) or gone (arrived).
-
-## Trigger phrases
-
-- "we're waiting on … from …" / "add an open task"
-- "what are we waiting on"
-- "… arrived" / "we got …"
-- "/open-tasks"

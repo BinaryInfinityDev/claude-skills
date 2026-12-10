@@ -8,6 +8,12 @@ yet done.
 - `verify.sh` signals the command it started, not that command's own children. A process-group kill needs `setsid`,
   which is not on every platform the script runs on.
 
+## 1.0.2 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
+
+- **Changed:** the Trigger phrases section is removed from each skill body, and any phrase or caution it alone carried
+  is folded into the skill's `description` (#53). A body loads only after the skill is chosen, so phrases there could
+  not help choose it.
+
 ## 1.0.1 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 - **Fixed:** a lock directory with no PID yet is an acquisition in progress and is refused, not reclaimed; only a

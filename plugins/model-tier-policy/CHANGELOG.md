@@ -22,6 +22,11 @@ entry that settles one of its items says so.
   Code CLI behaviour, not a plugin defect; the skill's remote section says to check `git diff` after a teardown (#16).
 - `build-analyst` is Gradle-first. Maven support is deliberately absent rather than shipped untested (#7).
 
+## 1.10.1 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
+
+- **Changed:** the shipped copy of the `state-discipline` rule is re-copied from the catalog, where its first section
+  was shortened to its operative sentences (#53). No behaviour change is intended.
+
 ## 1.10.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 - **Deprecated** the plugin (#45). Claude projects coordinate threads natively, and a `model:` line in an agent file

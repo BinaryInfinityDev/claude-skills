@@ -52,7 +52,8 @@ does not install them into its own `.claude/`.
   Project-specific skills are included as reference implementations.
 - Each SKILL.md uses YAML frontmatter with `name` and `description` fields.
 - Skills read per-project config from `.claude/*.yaml` files — they never hard-code paths or project-specific details.
-- Trigger phrases are documented at the bottom of each SKILL.md.
+- Trigger phrases live in each skill's `description`, which is what decides whether the skill loads. The body carries no
+  trigger-phrase section: it is read only after that choice is made.
 - Examples are **invented**. A skill, rule, or agent generalized from a real project carries no hostname, domain, path,
   person, or product name from it — use reserved names (`example.com`, `host-a`) instead. This catalog is public and
   most of what it is distilled from is not; an example copied from the source project publishes it.

@@ -5,7 +5,8 @@ description: >-
   target, the conversions that apply the thresholds, and a lossless method for rewriting existing text. Use when
   writing, rewriting or reviewing a markdown document (a plan, a requirements file, a guide, a README, an AGENTS.md or
   CLAUDE.md, a skill or a rule), and when splitting a long document, turning a wide table into sections or dividing a
-  long requirement without losing information.
+  long requirement without losing information. Use also when the user asks whether a rewrite lost anything. Not for
+  generated files, frozen records or source comments.
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/technical-writing/skills/technical-reference-prose/SKILL.md
 ---
 
@@ -231,14 +232,3 @@ whose documents are being checked. `$SKILL_DIR` below is the directory that hold
   sides of every comparison.
 - **The documentation gates** of check 5 are the adopting repository's own: a link checker, an anchor checker, or
   whatever the repository runs over its documents. The skill ships none.
-
-## Trigger phrases
-
-Invoke the `technical-reference-prose` skill when:
-
-- the user asks to write, rewrite or review a markdown document "to the prose standard" or "as technical reference";
-- the user asks to split a long document, turn a wide table into sections, or divide a long requirement;
-- the user asks whether a rewrite of a document lost anything;
-- the user says "/technical-reference-prose".
-
-Do not invoke the skill for generated files, frozen records or source comments, which the standard leaves out of scope.

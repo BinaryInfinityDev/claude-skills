@@ -66,12 +66,3 @@ The last line is the verdict: `doctor: PASS`, `doctor: FAIL`, or `doctor: INCOMP
 not checked), with the counts. The exit status is 0 only for `PASS`. Report the verdict line and every line that is not
 `PASS`; do not summarize an `INCOMPLETE` run as healthy. After a `--fix`, run the check once more — the second run's
 verdict is the state of the repository.
-
----
-
-## Trigger phrases
-
-- "check the stacked PR setup" / "is this repo ready for stacks"
-- "fix the repo settings for stacked PRs"
-- "stacked doctor"
-- `/stacked-doctor`

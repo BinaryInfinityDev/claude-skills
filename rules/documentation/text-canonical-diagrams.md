@@ -6,8 +6,7 @@ the picture is a rendering of it.
 ## Text first
 
 - **Write the text representation before the visual** — a list, a table, or a diagram source (Mermaid, PlantUML, D2,
-  Graphviz) in the document itself. A reader with no image support, a screen reader, a search, and a diff all see the
-  text.
+  Graphviz) in the document itself.
 - **Embed the text accessibly** beside every rendered image: the diagram source in a collapsed block or directly under
   the image, and alt text that states what the diagram shows, not "diagram".
 - **The visual adds no facts.** Every node, edge, label, and number in the picture is in the text. A visual that carries

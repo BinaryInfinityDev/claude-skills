@@ -71,10 +71,3 @@ absence of an error.
 Follow the text-canonical-diagrams rule: change the text representation in the document, then the light source, then run
 `render`, and commit the text, the source, and both renders together. Never edit a dark source; the next run overwrites
 it.
-
-## Trigger phrases
-
-- "render the diagrams" / "regenerate the dark diagrams"
-- "add a dark version of this diagram"
-- "set up diagram rendering"
-- "/diagram-pipeline"

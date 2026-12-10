@@ -6,20 +6,16 @@ watches events.
 ## Never assert repo state from memory
 
 Every factual claim about a branch, a PR, an issue, or CI — in a reply to the user, a brief to an agent, or a tracker
-row — gets one cheap verification call first. Memory of repo state goes stale the moment anyone else acts, and a stale
-claim costs more to correct than the call costs to make: it produces contradictory briefs, and dispatches against work
-that already landed. The state to distrust most is the state you yourself set — it is exactly what someone else has had
-time to change.
+row — gets one cheap verification call first. The state to distrust most is the state you yourself set: it is exactly
+what someone else has had time to change.
 
 A compaction summary is memory of the least reliable kind: it keeps outcomes and drops provenance, and a missing actor
 reads back as the reader. After a compaction, every remembered actor, approval, and precedent is unverified — the
 tracker's `last` and `auth` columns, and one call per claim, stand in for it; nothing irreversible is performed or
 dispatched on the summary's word.
 
-A brief is where a stale claim does the most damage, because it outlives the memory it was written from. A brief names a
-branch, an issue, or a PR — never a sha for a ref that moves. A branch is rebased or force-pushed between the moment a
-sha is copied and the moment the agent acts on it, and the agent then builds on, or resets to, a commit the branch no
-longer has; a name resolves at the moment of use.
+A brief names a branch, an issue, or a PR — never a sha for a ref that moves. A name resolves at the moment of use; a
+copied sha is a commit the branch may no longer have.
 
 ## Silence on no-op events
 

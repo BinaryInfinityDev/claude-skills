@@ -11,6 +11,12 @@ yet done.
 - The skill's `source:` names this repository. The attribution of the original text it was contributed from was left to
   be recorded when #19 landed and has not been (#21).
 
+## 1.2.1 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
+
+- **Changed:** the Trigger phrases section is removed from each skill body, and any phrase or caution it alone carried
+  is folded into the skill's `description` (#53). A body loads only after the skill is chosen, so phrases there could
+  not help choose it.
+
 ## 1.2.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
 
 - **Added:** `diagram-pipeline` — `diagrams.py` generates each `<name>-dark` source from its `<name>-light` source

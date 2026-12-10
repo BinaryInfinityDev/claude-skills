@@ -3,7 +3,7 @@ name: end-session
 description:
   Finalize a git session branch — write a session summary, run project-specific finalization, and either merge to the
   main branch with a structured commit or open a pull request for the owner to merge. Use when the user says "end
-  session", "wrap up", "session complete", or invokes /end-session.
+  session", "wrap up", "session complete", or invokes /end-session. Not for an ambiguous "I'm done for now" — ask first.
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/git-workflow/skills/end-session/SKILL.md
 ---
 
@@ -267,16 +267,3 @@ Show:
 - **Main is behind origin** — ask before pulling. Never pull silently.
 - **User asks to delete the session branch** — only after the merge succeeded and was pushed (if applicable). Branch
   deletion is destructive; require explicit confirmation each time, not session-level pre-authorization.
-
----
-
-## Trigger phrases
-
-Invoke this skill when the user says any of:
-
-- "end session" / "end the session"
-- "session complete" / "complete the session"
-- "wrap up" / "wrap up the session"
-- "/end-session"
-
-Do not invoke for ambiguous phrases like "I'm done for now" — ask first.
