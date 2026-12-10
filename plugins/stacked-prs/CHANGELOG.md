@@ -9,6 +9,11 @@ yet done.
   earlier head of the PR) would also reuse across a run cancelled by a quick second push.
 - `merge-stack.sh` polls; a version driven by `pull_request` and `check_run` events would need no waiting process.
 
+## 1.2.1 — 2026-12-10 — [#50](https://github.com/BinaryInfinityDev/claude-skills/pull/50)
+
+- **Fixed:** `merge-stack.sh` re-reads the target every round. When someone else merged or closed the target during a
+  wait, the script went on to merge the layers above it; it now stops at the target.
+
 ## 1.2.0 — 2026-12-10 — [#50](https://github.com/BinaryInfinityDev/claude-skills/pull/50)
 
 - **Added:** `stacked-ci` documents the plain `if:` position expressions from GitHub's CI guide for jobs that need

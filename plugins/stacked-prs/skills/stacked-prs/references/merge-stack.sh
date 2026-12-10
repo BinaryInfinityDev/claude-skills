@@ -63,9 +63,24 @@ verdict_done() { # 0 = passed, 1 = pending, exits on failure
 }
 
 while :; do
-  next=$(gh api "repos/$repo/stacks/$stack" \
-    --jq '[.pull_requests[] | select(.merged_at == null and .state == "open")][0].number // empty')
-  [[ -n $next ]] || die "no open PR left in stack $stack"
+  # The target can change under a long wait: someone else may merge or close
+  # it. Re-read it every round, and never merge anything above it.
+  prs=$(gh api "repos/$repo/stacks/$stack" \
+    --jq '.pull_requests[] | "\(.number) \(if .merged_at != null then "merged" else .state end)"')
+  next=""
+  while read -r number state; do
+    if [[ $state == open ]]; then
+      next=$number
+      break
+    fi
+    if [[ $number == "$target" ]]; then
+      [[ $state == merged ]] || die "PR #$target was closed without merging; nothing above it will be merged"
+      log "PR #$target was merged by someone else; stopping there"
+      break 2
+    fi
+    [[ $state == merged ]] || die "PR #$number, below the target, is closed without merging; the stack cannot merge past it"
+  done <<<"$prs"
+  [[ -n $next ]] || die "PR #$target is not an open PR of stack $stack"
 
   log "PR #$next: waiting for it to sit on the stack base"
   wait_until "PR #$next to be rebased onto the stack base" contains_base "$next"
