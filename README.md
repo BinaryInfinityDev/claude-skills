@@ -21,7 +21,7 @@ instead of copy-and-forget.
 | `verification`       | [1.0.2](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
 | `attention-notify`   | [1.0.2](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                             |
 | `usage-window`       | [1.0.1](plugins/usage-window/CHANGELOG.md)       | `usage-window`                                                                                       |
-| `stacked-prs`        | [1.2.2](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`, `stacked-doctor`                                                        |
+| `stacked-prs`        | [1.3.0](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`, `stacked-doctor`                                                        |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not

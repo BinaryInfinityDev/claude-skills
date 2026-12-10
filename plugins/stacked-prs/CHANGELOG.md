@@ -9,6 +9,13 @@ yet done.
   earlier head of the PR) would also reuse across a run cancelled by a quick second push.
 - `merge-stack.sh` polls; a version driven by `pull_request` and `check_run` events would need no waiting process.
 
+## 1.3.0 — 2026-12-10 — [#64](https://github.com/BinaryInfinityDev/claude-skills/pull/64)
+
+- **Added:** `stacked-doctor` checks that the `github/gh-stack` CLI extension is installed on the machine it runs on
+  (#51). Without it the run reported `PASS` and the first `gh stack` command then failed. A missing extension is a
+  `FAIL` that names the install command; `--fix` never installs it. `--api-only` skips the requirement on a machine that
+  drives stacks through the Stacks API. No minimum version is required: the line reports the installed one.
+
 ## 1.2.2 — 2026-12-10 — [#54](https://github.com/BinaryInfinityDev/claude-skills/pull/54)
 
 - **Changed:** the Trigger phrases section is removed from each skill body, and any phrase or caution it alone carried

@@ -3,14 +3,18 @@
 # pull requests on semi-linear history with stacked-ci, and optionally fix
 # what an API call can fix.
 #
-# Usage: doctor.sh <owner/repo> [--fix] [--delete-merged-branches]
+# Usage: doctor.sh <owner/repo> [--fix] [--delete-merged-branches] [--api-only]
 #
 #   (no flag)                  check only; change nothing
 #   --fix                      apply the fixes marked "fixable" below
 #   --delete-merged-branches   with --fix, also delete branches whose pull
 #                              request merged at the branch's current tip
+#   --api-only                 this machine drives stacks through the Stacks
+#                              API; do not require the gh-stack extension
 #
 # Checks (fixable ones marked *):
+#     the gh-stack CLI extension is installed on this machine (a check of
+#       the machine, not the repository; --fix never installs it)
 #   * merge settings: merge commits on, squash and rebase merging off
 #   * automatically delete head branches on
 #   * the default branch requires the verdict check, up to date
@@ -31,14 +35,16 @@
 #   BASE_BRANCH    the trunk stacks land on (default: the default branch)
 set -uo pipefail
 
-usage() { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 repo=""
 fix=false
 delete_branches=false
+api_only=false
 for a in "$@"; do
   case $a in
     --fix) fix=true ;;
     --delete-merged-branches) delete_branches=true ;;
+    --api-only) api_only=true ;;
     -h | --help) usage ;;
     -*) echo "doctor: unknown option $a" >&2; usage ;;
     *) [[ -z $repo ]] && repo=$a || usage ;;
@@ -75,6 +81,25 @@ try_fix() {
     FAIL "$what — the fix was refused: ${err##*$'\n'} — by hand: $hand"
   fi
 }
+
+# ---- this machine: the gh-stack extension ----------------------------------
+# Before the repository is read, so the line prints even when it cannot be.
+# `gh extension list` prints name, source repository, version, tab-separated.
+if [[ $api_only == true ]]; then
+  PASS "gh-stack extension is not required (--api-only)"
+elif ! exts=$(gh extension list 2>/dev/null); then
+  NOCHECK "gh extensions could not be listed, so the gh-stack extension is unknown"
+elif ext=$(awk -F'\t' '$2 == "github/gh-stack" { print ($3 == "" ? "version unknown" : $3); found = 1; exit } END { exit !found }' <<<"$exts"); then
+  PASS "gh-stack extension is installed ($ext)"
+else
+  other=$(awk -F'\t' '$1 == "gh stack" { print ($2 == "" ? "a local directory" : $2); exit }' <<<"$exts")
+  how="gh extension install github/gh-stack, or pass --api-only to use the Stacks API path (--fix does not install it)"
+  if [[ -n $other ]]; then
+    FAIL "'gh stack' on this machine comes from $other, not github/gh-stack — $how"
+  else
+    FAIL "gh-stack extension is not installed on this machine — $how"
+  fi
+fi
 
 # ---- repository ----------------------------------------------------------
 if ! info=$(gh api "repos/$repo" 2>/dev/null); then

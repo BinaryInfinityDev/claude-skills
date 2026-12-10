@@ -2,9 +2,9 @@
 name: stacked-doctor
 description:
   Check that a GitHub repository is configured for stacked pull requests on semi-linear history with stacked-ci — merge
-  settings, the required verdict check, the workflow files, leftover merged branches — and fix what an API call can fix.
-  Use when the user says "check the stacked PR setup", "is this repo ready for stacks", "fix the repo settings", or
-  invokes /stacked-doctor.
+  settings, the required verdict check, the workflow files, leftover merged branches, the local gh-stack CLI extension —
+  and fix what an API call can fix. Use when the user says "check the stacked PR setup", "is this repo ready for
+  stacks", "fix the repo settings", or invokes /stacked-doctor.
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/stacked-prs/skills/stacked-doctor/SKILL.md
 ---
 
@@ -12,12 +12,14 @@ source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/sta
 
 The `stacked-prs` and `stacked-ci` skills depend on repository configuration that nothing in a clone shows: merge
 methods, a ruleset, files on the default branch. This skill's `references/doctor.sh` reads that configuration through
-the GitHub API and reports one line per check.
+the GitHub API and reports one line per check. One check is of the machine it runs on: the `gh stack` commands in
+`stacked-prs` need the `github/gh-stack` CLI extension.
 
 ```bash
 references/doctor.sh OWNER/REPO                                  # check only; changes nothing
 references/doctor.sh OWNER/REPO --fix                            # apply the fixable items
 references/doctor.sh OWNER/REPO --fix --delete-merged-branches   # also delete proven-merged branches
+references/doctor.sh OWNER/REPO --api-only                       # this machine uses the Stacks API, not gh stack
 ```
 
 Run the check first and show the user the result. Run `--fix` only when the user asks for the fix: it changes repository
@@ -30,6 +32,7 @@ the repository; with less, settings show as `NOCHECK` and fixes are refused.
 
 | Check                                                                | `--fix` does                                                          |
 | -------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| The `github/gh-stack` CLI extension is installed on this machine     | Nothing — it changes the repository only; see below                   |
 | Merge commits allowed; squash and rebase merging off                 | Sets the three repository settings                                    |
 | Head branches deleted automatically                                  | Sets the repository setting                                           |
 | Default branch requires the `verdict` check, up to date, merge only  | Creates the `stacked-semi-linear` ruleset (`references/ruleset.json`) |
@@ -42,6 +45,11 @@ the repository; with less, settings show as `NOCHECK` and fixes are refused.
 
 A branch counts as left over only when a pull request from it **merged at the branch's current tip**. A branch with
 commits pushed after its merge is not touched.
+
+The extension check reads `gh extension list` and passes with the installed version, whatever it is. When it fails,
+install the extension with `gh extension install github/gh-stack`. Pass `--api-only` only when the machine cannot or
+should not have the extension and stacks are driven through the Stacks API path that `stacked-prs` documents; the line
+then reads `PASS     gh-stack extension is not required (--api-only)`.
 
 When a file check fails, copy the files from the `stacked-ci` skill's `references/` into the repository (see that
 skill's Files table), and open a pull request. The script compares the two scripts byte for byte and the workflow only
