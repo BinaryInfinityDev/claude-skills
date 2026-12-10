@@ -37,6 +37,8 @@ skill decides **which** of those operations to use under semi-linear history.
 | Branch protection → Require linear history | **off** — it forbids merge commits                          |
 | Merge queue (if used)                      | merge method: merge commit                                  |
 
+The `stacked-doctor` skill checks these settings through the API and can apply them.
+
 Stacked PRs require every branch in the same repository; forks cannot stack.
 
 ---

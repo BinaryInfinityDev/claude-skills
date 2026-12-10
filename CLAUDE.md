@@ -160,6 +160,7 @@ its own directory. Edit the canonical copy, then re-copy into the plugin.
 | [usage-window](plugins/usage-window/skills/usage-window/SKILL.md)                                                        | A rolling-window token usage estimate from local transcripts                                             |
 | [stacked-prs](plugins/stacked-prs/skills/stacked-prs/SKILL.md)                                                           | Build, restack, and merge a GitHub PR stack — one merge commit per PR, bottom first                      |
 | [stacked-ci](plugins/stacked-prs/skills/stacked-ci/SKILL.md)                                                             | Actions CI that skips a suite when an identical tree already passed it                                   |
+| [stacked-doctor](plugins/stacked-prs/skills/stacked-doctor/SKILL.md)                                                     | Check a repository's settings for stacked PRs, and fix what an API call can                              |
 
 ## Installing a skill
 

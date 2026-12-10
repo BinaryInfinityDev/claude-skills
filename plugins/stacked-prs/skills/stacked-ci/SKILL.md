@@ -119,6 +119,8 @@ reused verdict.
 | Do **not** require the suite jobs (`unit`, `integration`) | they are skipped when reused                                                          |
 | Workflow permissions                                      | the workflow sets its own: `contents: read`, `pull-requests: read`, `statuses: write` |
 
+The `stacked-doctor` skill checks these settings through the API and can apply them.
+
 Required checks for stacked PRs are evaluated against the stack base, so the one ruleset on the trunk covers every PR in
 the stack. The semi-linear merge settings themselves are in the `stacked-prs` skill and the semi-linear-history rule.
 

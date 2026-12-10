@@ -9,6 +9,12 @@ yet done.
   earlier head of the PR) would also reuse across a run cancelled by a quick second push.
 - `merge-stack.sh` polls; a version driven by `pull_request` and `check_run` events would need no waiting process.
 
+## 1.1.0 — 2026-12-10 — [#50](https://github.com/BinaryInfinityDev/claude-skills/pull/50)
+
+- **Added:** `stacked-doctor` — `references/doctor.sh` checks a repository's merge settings, ruleset, stacked-ci files,
+  and leftover merged branches, one verdict line per check, and with `--fix` sets the settings and creates the ruleset.
+  Its fix mode was tested against a stubbed API only; no session so far had the access to run it on a real repository.
+
 ## 1.0.1 — 2026-12-05 — [#50](https://github.com/BinaryInfinityDev/claude-skills/pull/50)
 
 The first release. The pre-commit hook treats every file under the plugin as content, so the review round took a patch

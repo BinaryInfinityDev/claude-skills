@@ -21,7 +21,7 @@ instead of copy-and-forget.
 | `verification`       | [1.0.1](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
 | `attention-notify`   | [1.0.1](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                             |
 | `usage-window`       | [1.0.0](plugins/usage-window/CHANGELOG.md)       | `usage-window`                                                                                       |
-| `stacked-prs`        | [1.0.1](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`                                                                          |
+| `stacked-prs`        | [1.1.0](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`, `stacked-doctor`                                                        |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not
@@ -86,10 +86,11 @@ procedure. The long-procedure skills say so in their first line.
 
 ### Stacked Pull Requests
 
-| Skill                                                          | Description                                                                       |
-| -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [stacked-prs](plugins/stacked-prs/skills/stacked-prs/SKILL.md) | Build, restack, and merge a GitHub PR stack one merge commit per PR, bottom first |
-| [stacked-ci](plugins/stacked-prs/skills/stacked-ci/SKILL.md)   | Actions CI that skips a suite when an identical tree already passed it            |
+| Skill                                                                | Description                                                                       |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [stacked-prs](plugins/stacked-prs/skills/stacked-prs/SKILL.md)       | Build, restack, and merge a GitHub PR stack one merge commit per PR, bottom first |
+| [stacked-ci](plugins/stacked-prs/skills/stacked-ci/SKILL.md)         | Actions CI that skips a suite when an identical tree already passed it            |
+| [stacked-doctor](plugins/stacked-prs/skills/stacked-doctor/SKILL.md) | Check a repository's settings for stacked PRs, and fix what an API call can       |
 
 The two work together: GitHub's server-side cascading rebase moves each remaining branch onto the merge commit of the PR
 below, which keeps its tree, and `stacked-ci` reuses that tree's green result instead of re-running it. Merging several
