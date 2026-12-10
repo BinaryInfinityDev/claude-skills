@@ -125,9 +125,10 @@ does not install them into its own `.claude/`.
 
 ## This repo's own rules
 
-`.claude/rules/git-etiquette/semi-linear-history.md` is a copy of `rules/git-etiquette/semi-linear-history.md`. **Keep
-the two in sync** — edit the canonical copy under `rules/`, then re-copy. This repo follows semi-linear history: branch,
-rebase onto `main`, merge with a merge commit, never squash or rebase-merge.
+Each file under `.claude/rules/git-etiquette/` — `semi-linear-history.md`, `quick-reply.md`, and `issue-workflow.md` —
+is a copy of the file of the same name under `rules/git-etiquette/`. **Keep each pair in sync** — edit the canonical
+copy under `rules/`, then re-copy. This repo follows semi-linear history: branch, rebase onto `main`, merge with a merge
+commit, never squash or rebase-merge.
 
 The same sync discipline applies to every rule the model-tier-policy plugin ships a copy of —
 `rules/build-discipline/worktree-builds.md`, `rules/coordination/coordination-artifacts.md`,
@@ -149,6 +150,7 @@ its own directory. Edit the canonical copy, then re-copy into the plugin.
 | [update-tasks](plugins/project-management/skills/update-tasks/SKILL.md)                                                  | Status table per phase, blockers and decision links in notes, completion mirrored to a checklist         |
 | [gather-todos](plugins/project-management/skills/gather-todos/SKILL.md)                                                  | Open TODO.md items across repositories in a read-only digest, with a repo registry                       |
 | [open-tasks](plugins/project-management/skills/open-tasks/SKILL.md)                                                      | A transient queue of things awaited from someone else, deleted on arrival                                |
+| [groom-issue](plugins/project-management/skills/groom-issue/SKILL.md)                                                    | Type, labels, goal / scope / acceptance criteria, and status for a GitHub issue                          |
 | [arda-end-session](skills/arda-end-session/SKILL.md)                                                                     | Project-specific session finalization for Arda Net (reference implementation)                            |
 | [session-timelog](plugins/time-tracking/skills/session-timelog/SKILL.md)                                                 | Record a session's own usage as a content-free timeline on a tracking branch                             |
 | [time-report](plugins/time-tracking/skills/time-report/SKILL.md)                                                         | Build a time report + timesheet from timelines, commits, and PRs/issues                                  |

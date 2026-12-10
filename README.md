@@ -11,17 +11,17 @@ instead of copy-and-forget.
 /plugin install git-workflow@claude-skills
 ```
 
-| Plugin               | Version                                          | Contents                                                                                             |
-| -------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `model-tier-policy`  | [1.10.1](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks               |
-| `git-workflow`       | [1.1.2](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                                 |
-| `project-management` | [1.2.1](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`, `write-proposal`, `update-tasks`, `gather-todos`, `open-tasks` |
-| `time-tracking`      | [1.0.6](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                     |
-| `technical-writing`  | [1.2.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`, `diagram-pipeline`             |
-| `verification`       | [1.0.2](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
-| `attention-notify`   | [1.0.2](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                             |
-| `usage-window`       | [1.0.1](plugins/usage-window/CHANGELOG.md)       | `usage-window`                                                                                       |
-| `stacked-prs`        | [1.3.0](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`, `stacked-doctor`                                                        |
+| Plugin               | Version                                          | Contents                                                                                                            |
+| -------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `model-tier-policy`  | [1.10.1](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks                              |
+| `git-workflow`       | [1.1.2](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                                                |
+| `project-management` | [1.3.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`, `write-proposal`, `update-tasks`, `gather-todos`, `open-tasks`, `groom-issue` |
+| `time-tracking`      | [1.0.6](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                                    |
+| `technical-writing`  | [1.2.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`, `diagram-pipeline`                            |
+| `verification`       | [1.0.2](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                                        |
+| `attention-notify`   | [1.0.2](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                                            |
+| `usage-window`       | [1.0.1](plugins/usage-window/CHANGELOG.md)       | `usage-window`                                                                                                      |
+| `stacked-prs`        | [1.3.0](plugins/stacked-prs/CHANGELOG.md)        | `stacked-prs`, `stacked-ci`, `stacked-doctor`                                                                       |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not
@@ -57,6 +57,7 @@ does its work.
 | A task changes status                                      | `update-tasks`                                       |
 | The work waits on something from someone else              | `open-tasks`                                         |
 | Asking what is open across several repositories            | `gather-todos`                                       |
+| An issue is too vague to pick up                           | `groom-issue`                                        |
 | Asking whether the change is green                         | `verify-bar`; the verdict-lines rule                 |
 | Adding or changing a diagram                               | `diagram-pipeline`; the text-canonical-diagrams rule |
 | Writing technical reference prose                          | `technical-reference-prose`                          |
@@ -64,6 +65,8 @@ does its work.
 | Stepping away while a session runs                         | `attention-notify`                                   |
 | Asking how much of the usage window is left                | `usage-window`                                       |
 | Recording time spent                                       | `session-timelog`, then `time-report`                |
+| Reading a comment on an issue or pull request              | the quick-reply rule                                 |
+| Picking up an issue, or writing a PR that mentions one     | the issue-workflow rule                              |
 | About to merge anything                                    | the owner-merges rule                                |
 | Changing a device, sync folder, or other store outside git | the sync-safety rule                                 |
 | Writing a git hook or its selftest                         | the hook-hygiene rule                                |
@@ -99,14 +102,15 @@ alone, then the next.
 
 ### Project Management
 
-| Skill                                                                         | Description                                                                                      |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [ingest-artifact](plugins/project-management/skills/ingest-artifact/SKILL.md) | Ingest raw data into a project's artifact store                                                  |
-| [record-decision](plugins/project-management/skills/record-decision/SKILL.md) | Record a numbered decision; open-decision register; investigations                               |
-| [write-proposal](plugins/project-management/skills/write-proposal/SKILL.md)   | Research that is not yet a decision — banner, findings, design, validation plan, "if accepted"   |
-| [update-tasks](plugins/project-management/skills/update-tasks/SKILL.md)       | Status table per phase, blockers and decision links in notes, completion mirrored to a checklist |
-| [gather-todos](plugins/project-management/skills/gather-todos/SKILL.md)       | Open TODO.md items across repositories in a read-only digest, with a repo registry               |
-| [open-tasks](plugins/project-management/skills/open-tasks/SKILL.md)           | A transient queue of things awaited from someone else, deleted on arrival                        |
+| Skill                                                                         | Description                                                                                        |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| [ingest-artifact](plugins/project-management/skills/ingest-artifact/SKILL.md) | Ingest raw data into a project's artifact store                                                    |
+| [record-decision](plugins/project-management/skills/record-decision/SKILL.md) | Record a numbered decision; open-decision register; investigations                                 |
+| [write-proposal](plugins/project-management/skills/write-proposal/SKILL.md)   | Research that is not yet a decision — banner, findings, design, validation plan, "if accepted"     |
+| [update-tasks](plugins/project-management/skills/update-tasks/SKILL.md)       | Status table per phase, blockers and decision links in notes, completion mirrored to a checklist   |
+| [gather-todos](plugins/project-management/skills/gather-todos/SKILL.md)       | Open TODO.md items across repositories in a read-only digest, with a repo registry                 |
+| [open-tasks](plugins/project-management/skills/open-tasks/SKILL.md)           | A transient queue of things awaited from someone else, deleted on arrival                          |
+| [groom-issue](plugins/project-management/skills/groom-issue/SKILL.md)         | Type, labels, goal / scope / acceptance criteria, and status — rewriting only an uncommented issue |
 
 ### Time Tracking
 
@@ -237,6 +241,8 @@ Rules are grouped by category: `rules/{category}/{rule-name}.md`.
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [semi-linear-history](rules/git-etiquette/semi-linear-history.md) | Branch, rebase onto base, merge with a merge commit — plus commit style and draft-versus-ready ([enforcing it on GitHub](docs/enforcing-history-on-github.md)) |
 | [linear-history](rules/git-etiquette/linear-history.md)           | The sibling for repos that squash or rebase only ([ruleset and based-on-tip check](docs/enforcing-history-on-github.md))                                       |
+| [quick-reply](rules/git-etiquette/quick-reply.md)                 | Acknowledge a comment with 👀 or 👍 when the answer will take a while; answer in the channel and thread the question came in                                   |
+| [issue-workflow](rules/git-etiquette/issue-workflow.md)           | Keep the issue status current; close with a keyword on merge; never put a closing keyword in front of an issue that should stay open                           |
 
 ### Build Discipline
 
