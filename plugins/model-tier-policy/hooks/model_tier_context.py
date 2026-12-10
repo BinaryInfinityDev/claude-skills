@@ -226,6 +226,28 @@ def clause_of_turn(name, turn, values):
         return text
 
 
+# The plugin is retired (1.10.0): it keeps working, and every session start says so to the person, not the model —
+# `systemMessage` is shown in the interface and never enters context. The compaction restart is skipped because the
+# person already saw the notice when the session launched.
+DEPRECATION = (
+    "model-tier-policy is deprecated and receives no further features. Claude projects (claude.ai) coordinate work "
+    "across threads natively, and subagent model pinning covers the tier split without hooks. The standalone rules "
+    "(owner-merges, coordination, worktree-builds) and the agent files can be installed on their own. Uninstall with "
+    "`/plugin uninstall model-tier-policy@claude-skills`; set MODEL_TIER_POLICY_DEPRECATION=quiet to hide this notice."
+)
+
+
+def emit(event, payload, context):
+    out = {"hookSpecificOutput": {"hookEventName": event, "additionalContext": context}}
+    if (
+        event == "SessionStart"
+        and payload.get("source") != "compact"
+        and os.environ.get("MODEL_TIER_POLICY_DEPRECATION", "").lower() != "quiet"
+    ):
+        out["systemMessage"] = DEPRECATION
+    print(json.dumps(out))
+
+
 def main():
     try:
         payload = json.loads(sys.stdin.read() or "{}")
@@ -313,7 +335,7 @@ def main():
         context = render("pending", values)
         if compacted:
             context = render("compact", values) + "\n\n" + context
-        print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": context}}))
+        emit(event, payload, context)
         sys.exit(0)
 
     turn = turn_number(session_key, anchor, dedupe_key)
@@ -338,7 +360,7 @@ def main():
     if compacted:
         context = render("compact" if name in ("premium", "orchestrator", "disabled") else "compact-worker", values) + "\n\n" + context
 
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": context}}))
+    emit(event, payload, context)
 
 
 if __name__ == "__main__":

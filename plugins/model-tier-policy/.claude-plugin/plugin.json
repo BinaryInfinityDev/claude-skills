@@ -1,7 +1,7 @@
 {
   "name": "model-tier-policy",
-  "version": "1.9.2",
-  "description": "Split work across model tiers — an Opus 5 orchestrator session coordinates pinned-model agents, Fable 5 plans, Opus 5 / Sonnet 5 execute, with PreToolUse enforcement and a self-updating reminder hook",
+  "version": "1.10.0",
+  "description": "Deprecated — superseded by Claude projects and subagent model pinning. An orchestrator session coordinates pinned-model agents, with PreToolUse enforcement and a reminder hook",
   "author": {
     "name": "BinaryInfinityDev"
   }

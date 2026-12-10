@@ -415,6 +415,11 @@ def main():
     if not os.path.isdir(root):
         sys.exit("error: %s is not a directory" % root)
     claude = os.path.join(root, ".claude")
+    # Deprecation lines carry no indent: an indented line is a file-action line in this installer's report.
+    print("note: model-tier-policy is deprecated (1.10.0) and receives no further features.")
+    print("note: Claude projects coordinate work across threads natively, and subagent model pinning covers the")
+    print("note: tier split without hooks. This install still works; the skill's Deprecation section lists what")
+    print("note: to use instead.\n")
 
     other = os.path.abspath(args.target) if args.user else os.path.expanduser("~")
     if os.path.normpath(other) != os.path.normpath(root) and policy_installed(other):

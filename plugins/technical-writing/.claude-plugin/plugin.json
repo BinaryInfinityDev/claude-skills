@@ -1,7 +1,7 @@
 {
   "name": "technical-writing",
-  "version": "1.1.1",
-  "description": "Writing standards for responses and documentation: ASD-STE100 Simplified Technical English, and a technical-reference prose standard with a lossless-rewrite token check",
+  "version": "1.2.0",
+  "description": "Writing standards for responses and documentation: ASD-STE100 Simplified Technical English, and a technical-reference prose standard with a lossless-rewrite token check, and a diagram pipeline that generates dark variants and renders both",
   "author": {
     "name": "BinaryInfinityDev"
   }

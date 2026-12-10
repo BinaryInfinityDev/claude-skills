@@ -9,6 +9,8 @@ source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/pro
 
 # Ingest Artifact
 
+> After a compaction, load this skill again before the next step: the summary keeps the goal, not the procedure.
+
 Accept raw data from the user (pasted content, a local file path, or command output), store it in the project's artifact
 directory in the appropriate format, and update the catalog index.
 
@@ -53,6 +55,11 @@ subdirectories:
   hand-curated data, one-off exports, or artifacts that need a rendered site URL for cross-linking.
 
 The user chooses the mode at ingest time (or the skill recommends based on source).
+
+**Config file headers.** A `.claude/artifacts.yaml` written for an earlier, copied install may open with a comment that
+cites `~/.claude/skills/...`. With the plugin installed that path does not exist: the skill is
+`/project-management:ingest-artifact`, and its source is the `source:` URL in this file's frontmatter. Point the comment
+there when you next edit the file; the keys are unchanged.
 
 ---
 

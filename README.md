@@ -8,16 +8,19 @@ instead of copy-and-forget.
 
 ```
 /plugin marketplace add BinaryInfinityDev/claude-skills
-/plugin install model-tier-policy@claude-skills
+/plugin install git-workflow@claude-skills
 ```
 
-| Plugin               | Version                                          | Contents                                                                                        |
-| -------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `model-tier-policy`  | [1.9.2](plugins/model-tier-policy/CHANGELOG.md)  | The tier-policy skill, eleven pinned-model agents, and the three hooks with their reminder text |
-| `git-workflow`       | [1.0.2](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`                                                                  |
-| `project-management` | [1.1.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`                                                            |
-| `time-tracking`      | [1.0.4](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                |
-| `technical-writing`  | [1.1.1](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`                            |
+| Plugin               | Version                                          | Contents                                                                                             |
+| -------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `model-tier-policy`  | [1.10.0](plugins/model-tier-policy/CHANGELOG.md) | **Deprecated.** The tier-policy skill, eleven pinned-model agents, and the three hooks               |
+| `git-workflow`       | [1.1.1](plugins/git-workflow/CHANGELOG.md)       | `start-session`, `end-session`, `stale-branch-sweep`                                                 |
+| `project-management` | [1.2.0](plugins/project-management/CHANGELOG.md) | `ingest-artifact`, `record-decision`, `write-proposal`, `update-tasks`, `gather-todos`, `open-tasks` |
+| `time-tracking`      | [1.0.5](plugins/time-tracking/CHANGELOG.md)      | `session-timelog`, `time-report`                                                                     |
+| `technical-writing`  | [1.2.0](plugins/technical-writing/CHANGELOG.md)  | `write-in-simplified-technical-english`, `technical-reference-prose`, `diagram-pipeline`             |
+| `verification`       | [1.0.1](plugins/verification/CHANGELOG.md)       | `verify-bar`                                                                                         |
+| `attention-notify`   | [1.0.1](plugins/attention-notify/CHANGELOG.md)   | `Notification` and `Stop` hooks, and the `attention-notify` config skill                             |
+| `usage-window`       | [1.0.0](plugins/usage-window/CHANGELOG.md)       | `usage-window`                                                                                       |
 
 Each version above links to that plugin's history — what every release added, and what is still outstanding. Installed
 plugins are versioned (`plugin.json` semver) and update through the marketplace: third-party marketplaces do not
@@ -35,22 +38,61 @@ plugin carries — skills, agents, hooks, the hooks' injected wording — then u
 Copying files by hand still works everywhere and is documented per section below; it just has no update channel beyond
 `git pull` and re-copy.
 
+## Which one, when
+
+The moment that calls for each skill and rule. Rules load on their own once installed; this column says when each one
+does its work.
+
+| The moment                                                 | Reach for                                            |
+| ---------------------------------------------------------- | ---------------------------------------------------- |
+| Starting a focused unit of work                            | `start-session`                                      |
+| Wrapping up a session branch                               | `end-session` (`merge_mode: pr` where PRs merge)     |
+| Old branches pile up on the remote                         | `stale-branch-sweep`                                 |
+| Raw data arrives that the project should keep              | `ingest-artifact`                                    |
+| A design choice is made                                    | `record-decision`                                    |
+| A question waits on something before it can be decided     | `record-decision` — open-decision register           |
+| An incident needs explaining                               | `record-decision` — process investigation            |
+| Research is ready for review but is not yet a decision     | `write-proposal`                                     |
+| A task changes status                                      | `update-tasks`                                       |
+| The work waits on something from someone else              | `open-tasks`                                         |
+| Asking what is open across several repositories            | `gather-todos`                                       |
+| Asking whether the change is green                         | `verify-bar`; the verdict-lines rule                 |
+| Adding or changing a diagram                               | `diagram-pipeline`; the text-canonical-diagrams rule |
+| Writing technical reference prose                          | `technical-reference-prose`                          |
+| Writing for readers who need unambiguous English           | `write-in-simplified-technical-english`              |
+| Stepping away while a session runs                         | `attention-notify`                                   |
+| Asking how much of the usage window is left                | `usage-window`                                       |
+| Recording time spent                                       | `session-timelog`, then `time-report`                |
+| About to merge anything                                    | the owner-merges rule                                |
+| Changing a device, sync folder, or other store outside git | the sync-safety rule                                 |
+| Writing a git hook or its selftest                         | the hook-hygiene rule                                |
+| Committing a generated file                                | the generated-artifact-drift rule                    |
+| Shipping a change that makes a document stale              | the docs-in-sync rule                                |
+
+After a compaction, load a long-procedure skill again before its next step: the summary keeps the goal, not the
+procedure. The long-procedure skills say so in their first line.
+
 ## Skills
 
 ### Git Workflow
 
-| Skill                                                               | Description                                               |
-| ------------------------------------------------------------------- | --------------------------------------------------------- |
-| [start-session](plugins/git-workflow/skills/start-session/SKILL.md) | Start or resume a git session branch                      |
-| [end-session](plugins/git-workflow/skills/end-session/SKILL.md)     | Finalize a session branch — summary, finalize hook, merge |
-| [arda-end-session](skills/arda-end-session/SKILL.md)                | Project-specific session finalization for Arda Net        |
+| Skill                                                                         | Description                                                               |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [start-session](plugins/git-workflow/skills/start-session/SKILL.md)           | Start or resume a git session branch                                      |
+| [end-session](plugins/git-workflow/skills/end-session/SKILL.md)               | Finalize a session branch — summary, finalize hook, merge                 |
+| [stale-branch-sweep](plugins/git-workflow/skills/stale-branch-sweep/SKILL.md) | Prove which remote branches are merged, then delete only an approved list |
+| [arda-end-session](skills/arda-end-session/SKILL.md)                          | Project-specific session finalization for Arda Net                        |
 
 ### Project Management
 
-| Skill                                                                         | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [ingest-artifact](plugins/project-management/skills/ingest-artifact/SKILL.md) | Ingest raw data into a project's artifact store |
-| [record-decision](plugins/project-management/skills/record-decision/SKILL.md) | Record a numbered architecture/design decision  |
+| Skill                                                                         | Description                                                                                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [ingest-artifact](plugins/project-management/skills/ingest-artifact/SKILL.md) | Ingest raw data into a project's artifact store                                                  |
+| [record-decision](plugins/project-management/skills/record-decision/SKILL.md) | Record a numbered decision; open-decision register; investigations                               |
+| [write-proposal](plugins/project-management/skills/write-proposal/SKILL.md)   | Research that is not yet a decision — banner, findings, design, validation plan, "if accepted"   |
+| [update-tasks](plugins/project-management/skills/update-tasks/SKILL.md)       | Status table per phase, blockers and decision links in notes, completion mirrored to a checklist |
+| [gather-todos](plugins/project-management/skills/gather-todos/SKILL.md)       | Open TODO.md items across repositories in a read-only digest, with a repo registry               |
+| [open-tasks](plugins/project-management/skills/open-tasks/SKILL.md)           | A transient queue of things awaited from someone else, deleted on arrival                        |
 
 ### Time Tracking
 
@@ -65,6 +107,11 @@ per-day timesheet — on demand, at sprint review, or on a schedule. Once a repo
 folded into a consolidated CSV and the tracking branch cleared.
 
 ### Model Budget
+
+> **Deprecated.** `model-tier-policy` keeps working for existing installs and gets no new features. Claude projects
+> coordinate work across threads natively, and a `model:` line in an agent file pins a role's tier without hooks. The
+> rules it relied on stand alone in the rule catalog below, and its agent files can be copied one at a time. The skill's
+> Deprecation section says how to remove it.
 
 | Skill                                                                            | Description                                                                                             |
 | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -104,6 +151,20 @@ a coordinator at a seven-line receipt, filing the rest.
 | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | [write-in-simplified-technical-english](plugins/technical-writing/skills/write-in-simplified-technical-english/SKILL.md) | ASD-STE100 responses — short, active-voice, unambiguous; the engineering intact                                                   |
 | [technical-reference-prose](plugins/technical-writing/skills/technical-reference-prose/SKILL.md)                         | A prose standard for technical markdown — named subjects, complete sentences, size thresholds, and a lossless-rewrite token check |
+| [diagram-pipeline](plugins/technical-writing/skills/diagram-pipeline/SKILL.md)                                           | Dark diagram sources generated through a palette map; both variants rendered with the repo's own command                          |
+
+### Verification
+
+| Skill                                                         | Description                                                                                                    |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [verify-bar](plugins/verification/skills/verify-bar/SKILL.md) | A wrapper whose log always ends in one verdict line — lock before truncate, fresh-only test counts, a selftest |
+
+### Attention and Usage
+
+| Skill                                                                         | Description                                                                            |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [attention-notify](plugins/attention-notify/skills/attention-notify/SKILL.md) | Configure the hooks that notify the owner when a session is blocked, idle, or finished |
+| [usage-window](plugins/usage-window/skills/usage-window/SKILL.md)             | A rolling-window token usage estimate from local transcripts, against a configured cap |
 
 ## Agents
 
@@ -158,9 +219,10 @@ Rules are grouped by category: `rules/{category}/{rule-name}.md`.
 
 ### Git Etiquette
 
-| Rule                                                              | Description                                                                                      |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| [semi-linear-history](rules/git-etiquette/semi-linear-history.md) | Branch, rebase onto base, merge with a merge commit — plus commit style and force-push etiquette |
+| Rule                                                              | Description                                                                                                            |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| [semi-linear-history](rules/git-etiquette/semi-linear-history.md) | Branch, rebase onto base, merge with a merge commit — plus commit style, draft-versus-ready, and an importable ruleset |
+| [linear-history](rules/git-etiquette/linear-history.md)           | The sibling for repos that squash or rebase only — an importable ruleset and a based-on-tip CI check                   |
 
 ### Build Discipline
 
@@ -199,9 +261,24 @@ worktree and lock mechanics assume its session-side conventions; other repos can
 
 ### Documentation
 
-| Rule                                                      | Description                                                                                                   |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [citing-evidence](rules/documentation/citing-evidence.md) | No line numbers in committed prose — anchors, symbols, or quoted snippets; reference documents name no ticket |
+| Rule                                                                      | Description                                                                                                                |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [citing-evidence](rules/documentation/citing-evidence.md)                 | No line numbers in committed prose — anchors, symbols, or quoted snippets; reference documents name no ticket              |
+| [text-canonical-diagrams](rules/documentation/text-canonical-diagrams.md) | Text first, embedded accessibly; the visual adds no facts; light and dark renders, the dark one generated                  |
+| [docs-in-sync](rules/documentation/docs-in-sync.md)                       | Which document updates on which trigger; docs commit with code; questions resolved in place; a human-only config checklist |
+
+### External Stores
+
+| Rule                                                | Description                                                                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| [sync-safety](rules/external-stores/sync-safety.md) | Changing a device, sync folder, or other store outside git — back up, close the app, archive-verify-remove, hold before delete |
+
+### CI
+
+| Rule                                                             | Description                                                                                           |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [generated-artifact-drift](rules/ci/generated-artifact-drift.md) | Regenerate, then fail on a diff — locally and in CI, with a pinned generator                          |
+| [line-endings](rules/ci/line-endings.md)                         | `git add --renormalize .` in CI catches commits made around `.gitattributes`, such as through the API |
 
 ## Installing a rule
 

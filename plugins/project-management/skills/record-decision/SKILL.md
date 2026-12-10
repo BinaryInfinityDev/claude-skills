@@ -1,12 +1,16 @@
 ---
 name: record-decision
 description:
-  Record an architecture/design decision with auto-incrementing numbering, structured sections, and index update. Use
-  when the user makes or discusses a decision worth recording, or invokes /record-decision.
+  Record an architecture/design decision with auto-incrementing numbering, structured sections, and index update; keep a
+  register of open decisions and a settled table; write process investigations. Use when the user makes or discusses a
+  decision worth recording, raises a question that waits on something, writes up an incident, or invokes
+  /record-decision.
 source: https://github.com/BinaryInfinityDev/claude-skills/blob/main/plugins/project-management/skills/record-decision/SKILL.md
 ---
 
 # Record Decision
+
+> After a compaction, load this skill again before the next step: the summary keeps the goal, not the procedure.
 
 Record a numbered decision with structured sections, write it to the appropriate location, and update the project's
 decision index. This skill handles the mechanics — numbering, file placement, cross-references — so the author focuses
@@ -23,25 +27,33 @@ Read `.claude/decisions.yaml` at the repo root. If absent, use defaults.
 
 ### Config keys
 
-| Key             | Default                             | Purpose                                                                                       |
-| --------------- | ----------------------------------- | --------------------------------------------------------------------------------------------- |
-| `decisions_dir` | `./decisions/`                      | Directory containing decision files                                                           |
-| `index_file`    | `null` (no index)                   | Path to a summary index file; if set, a one-line entry is added                               |
-| `layout`        | `one-per-file`                      | How decisions are stored: `one-per-file`, `single-file`, or `topic-split`                     |
-| `prefix`        | `ADR-`                              | Numbering prefix                                                                              |
-| `padding`       | `4`                                 | Zero-padding width (e.g., 4 → `ADR-0001`)                                                     |
-| `topics`        | `null`                              | Map of topic name → filename (required when `layout: topic-split`)                            |
-| `sections`      | `[Context, Decision, Consequences]` | Ordered list of section headings for each full entry                                          |
-| `heading_level` | `##`                                | Markdown heading level for each decision                                                      |
-| `title_style`   | `inline`                            | `inline` (title in heading) or `bold-below` (title as bold line after heading)                |
-| `index_format`  | (see below)                         | Template for the index entry                                                                  |
-| `anchor_style`  | `default`                           | `default` (rehype-slug from full heading) or `number-only` (heading contains only the number) |
+| Key                  | Default                             | Purpose                                                                                         |
+| -------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `decisions_dir`      | `./decisions/`                      | Directory containing decision files                                                             |
+| `index_file`         | `null` (no index)                   | Path to a summary index file; if set, a one-line entry is added                                 |
+| `layout`             | `one-per-file`                      | How decisions are stored: `one-per-file`, `single-file`, or `topic-split`                       |
+| `prefix`             | `ADR-`                              | Numbering prefix                                                                                |
+| `padding`            | `4`                                 | Zero-padding width (e.g., 4 → `ADR-0001`)                                                       |
+| `topics`             | `null`                              | Map of topic name → filename (required when `layout: topic-split`)                              |
+| `sections`           | `[Context, Decision, Consequences]` | Ordered list of section headings for each full entry                                            |
+| `heading_level`      | `##`                                | Markdown heading level for each decision                                                        |
+| `title_style`        | `inline`                            | `inline` (title in heading) or `bold-below` (title as bold line after heading)                  |
+| `index_format`       | (see below)                         | Template for the index entry                                                                    |
+| `anchor_style`       | `default`                           | `default` (rehype-slug from full heading) or `number-only` (heading contains only the number)   |
+| `open_file`          | `{decisions_dir}/open.md`           | The open-decision register and its Settled table; see [Open decisions](#open-decisions)         |
+| `open_prefix`        | `Q-`                                | Numbering prefix for open entries — a separate sequence from decisions                          |
+| `investigations_dir` | `{decisions_dir}/investigations/`   | Where process investigations are written; see [Process investigations](#process-investigations) |
 
 ### Layout modes
 
 - **`one-per-file`** — each decision is its own file: `{decisions_dir}/{prefix}{number}.md`. Default for new projects.
 - **`single-file`** — all decisions appended to one file: `{decisions_dir}/decisions.md`.
 - **`topic-split`** — decisions grouped by topic, one file per topic. Requires `topics` map.
+
+**Config file headers.** A `.claude/decisions.yaml` written for an earlier, copied install may open with a comment that
+cites `~/.claude/skills/...`. With the plugin installed that path does not exist: the skill is
+`/project-management:record-decision`, and its source is the `source:` URL in this file's frontmatter. Point the comment
+there when you next edit the file; the keys are unchanged.
 
 ---
 
@@ -155,6 +167,92 @@ Show:
 
 ---
 
+## Open decisions
+
+A question that cannot be decided yet — it waits on a measurement, a person, or another decision — goes in the register
+at `open_file`, not in the decision log. A decision record says what was decided; an open entry says what is not, and
+what would settle it.
+
+### An open entry
+
+```markdown
+## Q-007 — Which queue backs the export job?
+
+**Waits on:** the load test in task 4.2 · **Raised:** 2026-01-15
+
+| Option           | For                       | Against                       |
+| ---------------- | ------------------------- | ----------------------------- |
+| In-process queue | No new service            | Lost on restart               |
+| Managed queue    | Durable; retries built in | A new dependency and its cost |
+
+**Leaning:** managed queue, if the load test shows more than one worker is needed.
+```
+
+- Number open entries in their own sequence (`open_prefix`), never reused, and never shared with decisions.
+- **Waits on** names one concrete thing. "More discussion" is not a thing; name who or what.
+- Keep the options table even when there is a leaning — it is what makes reopening the question unnecessary.
+
+### Settling an entry
+
+When the question is decided:
+
+1. Record the decision with this skill's normal workflow, citing the open entry: `**Settles:** Q-007`.
+2. Remove the entry from the open list and add a row to the **Settled** table at the bottom of `open_file`:
+
+   ```markdown
+   ## Settled
+
+   | Question | Settled by | Date       | Answer in one line         |
+   | -------- | ---------- | ---------- | -------------------------- |
+   | Q-007    | ADR-0012   | 2026-02-03 | Managed queue, two workers |
+   ```
+
+The Settled table exists so a closed question is not reopened by accident. Before adding a new open entry, search the
+Settled table for the same question; if it is there, point to its decision instead of reopening it, unless the user says
+the circumstances changed — then the new entry cites the old one.
+
+## Process investigations
+
+An investigation explains an incident or a failure of process: what happened, why, and what changed because of it. It is
+a record of history, like a decision, and lives in `investigations_dir`, one file per investigation, named
+`{date}-{slug}.md`.
+
+### Where it belongs
+
+Ask: **"Does this document stop being true when the release is cut?"** If yes — it describes a bug in a version, a
+workaround until a fix ships — it belongs in the issue tracker or the release notes, not here. If no — it explains why a
+rule exists, and stays true as long as the rule does — it is an investigation.
+
+### Shape
+
+```markdown
+# 2026-01-15 — Fixture commits landed on a feature branch
+
+**Rule it explains:** hook-hygiene
+
+## What happened
+
+## Why
+
+## Findings
+
+### 1. The hook's environment reached the sandbox
+
+- **Superseded:** the selftest assumed `cd` isolated it from the enclosing repository.
+- **Produced:** two fixture commits on the branch being committed, and a fake `user.email` in the shared config.
+- **Now:** the hook clears git's exported variables before launching checks; the selftest asserts the clone is
+  untouched.
+```
+
+Each finding carries the three lines: **Superseded** (the belief or practice the incident disproved), **Produced** (the
+concrete damage), and **Now** (what is done instead, and where it is enforced).
+
+### Linking
+
+The rule or document each finding produced links back to the investigation — a "Why this rule exists" line with the
+link. The investigation is the evidence; the rule is the instruction. A reader of the rule who doubts it follows the
+link.
+
 ## Synthesizing from conversation
 
 When the user discusses a decision in conversation ("let's go with X because Y, the alternative was Z"), extract:
@@ -187,6 +285,8 @@ Invoke this skill when:
 
 - User says "record this decision", "let's document this as a decision", "add this to the decision log"
 - User says "/record-decision"
+- User says "add this as an open question", "what are we still waiting on", or "this is settled now"
+- User says "write up what happened", "record an investigation", or "why does this rule exist" about an incident
 - A clear architectural choice has been made in conversation and should be preserved
 
 Do not invoke unprompted — decisions are intentional records, not meeting notes. If you think something should be

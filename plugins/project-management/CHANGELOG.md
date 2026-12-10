@@ -7,6 +7,23 @@ yet done.
 
 - None tracked.
 
+## 1.2.0 — 2026-12-05 — [#49](https://github.com/BinaryInfinityDev/claude-skills/pull/49)
+
+From the #45 sweep of consuming repositories.
+
+- **Added:** `write-proposal` — research that is not yet a decision, under a "proposed, pending review" banner, with an
+  "if accepted" section that records the decision and turns validation steps into tasks.
+- **Added:** `update-tasks` — a status table per phase with exactly four statuses, notes that carry decision links and
+  "Blocked on:", and completion mirrored into a human-facing checklist.
+- **Added:** `gather-todos` — open items from each repository's `TODO.md` in one digest, with a registry that reports
+  new, gone, and changed repositories. The digest uses plain bullets, never checkboxes: nothing syncs it back to the
+  sources, so a tick there would be undone by the next run.
+- **Added:** `open-tasks` — a transient queue of things awaited from someone else, deleted entry by entry on arrival.
+- **Added:** `record-decision` keeps an open-decision register (numbered entries with an options table and a "Waits on"
+  line) and a Settled table, and writes process investigations whose findings carry Superseded / Produced / Now.
+- **Changed:** the long-procedure skills open with "after a compaction, load this skill again".
+- **Changed:** both earlier skills note that a config header citing `~/.claude/skills/...` predates plugin installs.
+
 ## 1.1.0 — 2026-11-28 — [#46](https://github.com/BinaryInfinityDev/claude-skills/pull/46)
 
 From a comparison of both skills against the configs and records of a project that uses them

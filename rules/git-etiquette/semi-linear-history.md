@@ -68,7 +68,12 @@ git checkout -B <branch-name> origin/main
 
 ## Pull requests
 
-- Open PRs **ready for review**, not as drafts, unless the PR is genuinely waiting on a decision from someone else.
+- Open PRs **ready for review**. A draft is for exactly two cases:
+  - the PR is waiting on a decision from someone else, and says which; or
+  - it was opened early only to run CI before review — mark it ready as soon as the checks pass.
+- **A ready PR stays ready when new work lands.** Push the work and say in the PR what changed since the last review. Do
+  not move it back to draft to signal "not yet": a reviewer who already started loses their place, and the PR's state
+  stops meaning anything. Move it back only when it becomes blocked on someone else's decision again.
 - The description says what changed and why, and what was verified. If the repo has a PR template, fill in its headings.
 
 ## Enforcing this on GitHub
@@ -84,5 +89,43 @@ GitHub has no single "semi-linear" switch; it is three settings together.
 | Automatically delete head branches               | **on**  | Keeps follow-up work from stacking on merged history                               |
 | Branch protection → **Require linear history**   | **off** | Despite the name, this _forbids merge commits_ — it enforces squash/rebase merging |
 
-That last row is the trap: "Require linear history" sounds like it enforces this policy and does the opposite. Leave it
-off and rely on "require branches to be up to date" instead.
+As a repository ruleset — import it (Settings → Rules → Rulesets → Import, or `POST /repos/{owner}/{repo}/rulesets`) and
+replace the status-check context with one of the repository's own checks. "Up to date before merging" is the
+`strict_required_status_checks_policy` flag, which only applies alongside a required check. The repository-level "Allow
+squash merging", "Allow rebase merging", and "Automatically delete head branches" settings are still set in the table
+above; the ruleset adds the merge-method restriction for the default branch.
+
+```json
+{
+  "name": "semi-linear-history",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "allowed_merge_methods": ["merge"],
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": true
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "required_status_checks": [{ "context": "ci" }]
+      }
+    }
+  ]
+}
+```
+
+The ruleset deliberately has no `required_linear_history` rule, and the last row of the table is the trap: "Require
+linear history" sounds like it enforces this policy and does the opposite. Leave it off and rely on "require branches to
+be up to date" instead.
