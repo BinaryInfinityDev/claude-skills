@@ -1,0 +1,90 @@
+# Stacked, semi-linear CI. Make `verdict` the one required status check.
+# A suite runs unless an identical tree already passed it: see
+# .github/scripts/stacked-ci-gate.sh. To add a suite: add `name=policy` to
+# SUITES, its four gate outputs, a job whose id is the suite name, and the
+# job id to verdict's `needs`.
+name: ci
+
+on:
+  pull_request:
+    branches: ["**"] # every PR in a stack, whatever its direct base
+  push:
+    branches: [main] # every trunk a stack can land on, e.g. [main, "release/**"]
+  merge_group: # a merge queue's group commit needs `verdict` too; it always runs
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+
+env:
+  SUITES: unit=every integration=edges
+  STATUS_PREFIX: ci-pass/
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      head: ${{ steps.gate.outputs.head }}
+      tree: ${{ steps.gate.outputs.tree }}
+      role: ${{ steps.gate.outputs.role }}
+      stack_base: ${{ steps.gate.outputs.stack_base }}
+      position: ${{ steps.gate.outputs.position }}
+      size: ${{ steps.gate.outputs.size }}
+      want_unit: ${{ steps.gate.outputs.want_unit }}
+      run_unit: ${{ steps.gate.outputs.run_unit }}
+      reuse_unit: ${{ steps.gate.outputs.reuse_unit }}
+      reason_unit: ${{ steps.gate.outputs.reason_unit }}
+      want_integration: ${{ steps.gate.outputs.want_integration }}
+      run_integration: ${{ steps.gate.outputs.run_integration }}
+      reuse_integration: ${{ steps.gate.outputs.reuse_integration }}
+      reason_integration: ${{ steps.gate.outputs.reason_integration }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: .github/scripts
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/stacked-ci-gate.sh
+
+  unit:
+    needs: gate
+    if: needs.gate.outputs.run_unit == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.gate.outputs.head }} # the head commit, not the merge ref
+      - run: echo 'replace with the unit suite' # e.g. npm test
+
+  integration:
+    needs: gate
+    if: needs.gate.outputs.run_integration == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.gate.outputs.head }}
+      - run: echo 'replace with the integration suite' # e.g. npm run test:e2e
+
+  verdict:
+    needs: [gate, unit, integration]
+    # Not always(): a run superseded by a newer push is cancelled, and its
+    # verdict must not post a failure beside the newer run's result.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          sparse-checkout: .github/scripts
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NEEDS: ${{ toJSON(needs) }}
+        run: bash .github/scripts/stacked-ci-verdict.sh
